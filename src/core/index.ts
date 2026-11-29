@@ -1,0 +1,12 @@
+// Data-free core: every function that searches takes explicit `collections`.
+export * from '../types'
+export { apcaContrast, contrast, type ContrastResult, labelColor, luminance, wcagRatio } from './contrast'
+export { EXPORT_TARGETS, exportColors, type ExportEntry, type ExportTarget } from './export'
+export { format, formatAll } from './format'
+export { type ColorInfo, info } from './info'
+export { nearest, type NearestOptions } from './nearest'
+export { hueFamily, normalizeCollection, type NormalizeResult, type RawColor, slugify } from './normalize'
+export { palette, PALETTE_SCHEMES, type PaletteEntry, type PaletteOptions, type PaletteScheme } from './palette'
+export { isColorLiteral, parse, type ParseOptions } from './parse'
+export { scale, SCALE_STEPS, scaleAnchor, type ScaleStep } from './scale'
+export { find, type FindOptions, normalize as normalizeQuery } from './search'

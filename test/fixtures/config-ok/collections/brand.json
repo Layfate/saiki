@@ -1,0 +1,8 @@
+{
+  "id": "brand",
+  "title": "Acme brand",
+  "colors": [
+    { "name": "Acme Ocean", "hex": "#0077BE", "tags": ["primary"] },
+    { "name": "Acme Sunset", "hex": "#FF7E47" }
+  ]
+}

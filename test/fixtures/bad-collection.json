@@ -1,0 +1,5 @@
+[
+  { "name": "Fine", "hex": "#123456" },
+  { "name": "Broken", "hex": "#12345G" },
+  { "hex": "#FFFFFF" }
+]

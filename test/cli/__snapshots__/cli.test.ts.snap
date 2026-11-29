@@ -1,0 +1,90 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`commands > contrast 1`] = `
+"
+  #FFFFFF on #3A7BD5
+  WCAG 4.22:1  AA-large   AA ✗  AA large ✓  AAA ✗  AAA large ✗
+  APCA Lc -74.3  content text ≥ 24px or bold ≥ 16px
+
+"
+`;
+
+exports[`commands > export a color scale 1`] = `
+"$brand-50: #F1F6FD;
+$brand-100: #DFEBFB;
+$brand-200: #C4DBFC;
+$brand-300: #9BC3FB;
+$brand-400: #67A1F2;
+$brand-500: #478BE9;
+$brand-600: #3A7BD5;
+$brand-700: #2C63B0;
+$brand-800: #255392;
+$brand-900: #234679;
+$brand-950: #0A2345;
+"
+`;
+
+exports[`commands > near 1`] = `
+"
+  #3A7BD5
+
+  #4682B4  steelblue   css  ΔE 4.89
+  #4169E1  royalblue   css  ΔE 7.40
+  #1E90FF  dodgerblue  css  ΔE 8.28
+
+"
+`;
+
+exports[`commands > palette 1`] = `
+"
+  triadic of #3A7BD5
+
+  #3A7BD5  steelblue    css  ΔE 4.89
+  #C64E5A  indianred    css  ΔE 4.79
+  #4B9029  forestgreen  css  ΔE 4.50
+
+"
+`;
+
+exports[`commands > scale 1`] = `
+"
+   50  #F1F6FD
+  100  #DFEBFB
+  200  #C4DBFC
+  300  #9BC3FB
+  400  #67A1F2
+  500  #478BE9
+  600  #3A7BD5  ← input
+  700  #2C63B0
+  800  #255392
+  900  #234679
+  950  #0A2345
+
+"
+`;
+
+exports[`smart default > searches names 1`] = `
+"
+  #FEDFE1  Sakura        桜    jp  pink
+  #B19693  Sakuranezumi  桜鼠  jp  orange
+
+"
+`;
+
+exports[`smart default > shows info + nearest for a color 1`] = `
+"
+  #3A7BD5
+  rgb(58 123 213)   hsl(214.8 64.9% 53.1%)   hwb(214.8 22.7% 16.5%)
+  oklch(0.5862 0.1533 257.23)   lab(50.89 2.6 -53.35)   cmyk(72.8% 42.3% 0% 16.5%)
+  on white 4.22:1 AA-large Lc 68.8 · on black 4.97:1 AA Lc -32.9
+  tints #6396DF #89B1E9 #B0CBF1 #D7E5F9  shades #285A9E #183A6A #091E3A #010510
+
+  nearest named
+  #3778BF  windows blue   xkcd  ΔE 2.97
+  #0D75F8  deep sky blue  xkcd  ΔE 3.80
+  #247AFD  clear blue     xkcd  ΔE 4.08
+  #2976BB  bluish         xkcd  ΔE 4.62
+  #4984B8  cool blue      xkcd  ΔE 4.74
+
+"
+`;
