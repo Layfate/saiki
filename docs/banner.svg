@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="200" viewBox="0 0 880 200" role="img" aria-label="saiki: every named color, in your terminal">
+<title>saiki: every named color, in your terminal</title>
+<defs><clipPath id="r"><rect width="880" height="200" rx="14"/></clipPath></defs>
+<g clip-path="url(#r)">
+<rect width="880" height="200" fill="#0D1117"/>
+<text x="44" y="92" fill="#F0F6FC" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="64" font-weight="700" letter-spacing="-1">saiki</text>
+<text x="48" y="126" fill="#8B949E" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="19">Every named color, in your terminal.</text>
+<text x="836" y="92" fill="#8B949E" font-family="system-ui, sans-serif" font-size="15" text-anchor="end">1,347 colors · 日本の伝統色 · CSS · xkcd</text>
+<text x="836" y="118" fill="#8B949E" font-family="system-ui, sans-serif" font-size="15" text-anchor="end">ΔE2000 · WCAG + APCA · OKLCH</text>
+<rect x="0.00" y="150" width="46.82" height="50" fill="#FEDFE1"><title>Sakura 桜 #FEDFE1</title></rect>
+<rect x="46.32" y="150" width="46.82" height="50" fill="#DC9FB4"><title>Nadeshiko 撫子 #DC9FB4</title></rect>
+<rect x="92.63" y="150" width="46.82" height="50" fill="#E16B8C"><title>Kohbai 紅梅 #E16B8C</title></rect>
+<rect x="138.95" y="150" width="46.82" height="50" fill="#CB1B45"><title>Kurenai 紅 #CB1B45</title></rect>
+<rect x="185.26" y="150" width="46.82" height="50" fill="#F75C2F"><title>Benihi 紅緋 #F75C2F</title></rect>
+<rect x="231.58" y="150" width="46.82" height="50" fill="#F05E1C"><title>Ohni 黄丹 #F05E1C</title></rect>
+<rect x="277.89" y="150" width="46.82" height="50" fill="#FC9F4D"><title>Kanzo 萱草 #FC9F4D</title></rect>
+<rect x="324.21" y="150" width="46.82" height="50" fill="#FFB11B"><title>Yamabuki 山吹 #FFB11B</title></rect>
+<rect x="370.53" y="150" width="46.82" height="50" fill="#E9CD4C"><title>Kariyasu 刈安 #E9CD4C</title></rect>
+<rect x="416.84" y="150" width="46.82" height="50" fill="#BEC23F"><title>Hiwa 鶸 #BEC23F</title></rect>
+<rect x="463.16" y="150" width="46.82" height="50" fill="#7BA23F"><title>Moegi 萌黄 #7BA23F</title></rect>
+<rect x="509.47" y="150" width="46.82" height="50" fill="#1B813E"><title>Tokiwa 常磐 #1B813E</title></rect>
+<rect x="555.79" y="150" width="46.82" height="50" fill="#A8D8B9"><title>Byakuroku 白緑 #A8D8B9</title></rect>
+<rect x="602.11" y="150" width="46.82" height="50" fill="#81C7D4"><title>Mizu 水 #81C7D4</title></rect>
+<rect x="648.42" y="150" width="46.82" height="50" fill="#006284"><title>Hanada 縹 #006284</title></rect>
+<rect x="694.74" y="150" width="46.82" height="50" fill="#005CAF"><title>Ruri 瑠璃 #005CAF</title></rect>
+<rect x="741.05" y="150" width="46.82" height="50" fill="#0F2540"><title>Kon 紺 #0F2540</title></rect>
+<rect x="787.37" y="150" width="46.82" height="50" fill="#8B81C3"><title>Fuji 藤 #8B81C3</title></rect>
+<rect x="833.68" y="150" width="46.82" height="50" fill="#77428D"><title>Edomurasaki 江戸紫 #77428D</title></rect>
+<g font-family="system-ui, 'Hiragino Sans', 'Yu Gothic', 'Noto Sans CJK JP', sans-serif">
+<text x="23.16" y="181" fill="#000000" fill-opacity="0.8" font-size="15" text-anchor="middle">桜</text>
+<text x="69.47" y="181" fill="#000000" fill-opacity="0.8" font-size="15" text-anchor="middle">撫子</text>
+<text x="115.79" y="181" fill="#FFFFFF" fill-opacity="0.8" font-size="15" text-anchor="middle">紅梅</text>
+<text x="162.11" y="181" fill="#FFFFFF" fill-opacity="0.8" font-size="15" text-anchor="middle">紅</text>
+<text x="208.42" y="181" fill="#FFFFFF" fill-opacity="0.8" font-size="15" text-anchor="middle">紅緋</text>
+<text x="254.74" y="181" fill="#FFFFFF" fill-opacity="0.8" font-size="15" text-anchor="middle">黄丹</text>
+<text x="301.05" y="181" fill="#000000" fill-opacity="0.8" font-size="15" text-anchor="middle">萱草</text>
+<text x="347.37" y="181" fill="#000000" fill-opacity="0.8" font-size="15" text-anchor="middle">山吹</text>
+<text x="393.68" y="181" fill="#000000" fill-opacity="0.8" font-size="15" text-anchor="middle">刈安</text>
+<text x="440.00" y="181" fill="#000000" fill-opacity="0.8" font-size="15" text-anchor="middle">鶸</text>
+<text x="486.32" y="181" fill="#FFFFFF" fill-opacity="0.8" font-size="15" text-anchor="middle">萌黄</text>
+<text x="532.63" y="181" fill="#FFFFFF" fill-opacity="0.8" font-size="15" text-anchor="middle">常磐</text>
+<text x="578.95" y="181" fill="#000000" fill-opacity="0.8" font-size="15" text-anchor="middle">白緑</text>
+<text x="625.26" y="181" fill="#000000" fill-opacity="0.8" font-size="15" text-anchor="middle">水</text>
+<text x="671.58" y="181" fill="#FFFFFF" fill-opacity="0.8" font-size="15" text-anchor="middle">縹</text>
+<text x="717.89" y="181" fill="#FFFFFF" fill-opacity="0.8" font-size="15" text-anchor="middle">瑠璃</text>
+<text x="764.21" y="181" fill="#FFFFFF" fill-opacity="0.8" font-size="15" text-anchor="middle">紺</text>
+<text x="810.53" y="181" fill="#FFFFFF" fill-opacity="0.8" font-size="15" text-anchor="middle">藤</text>
+<text x="856.84" y="181" fill="#FFFFFF" fill-opacity="0.8" font-size="15" text-anchor="middle">江戸</text>
+</g>
+</g>
+</svg>

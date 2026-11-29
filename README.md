@@ -1,109 +1,231 @@
-# saiki
+<h1 align="center">
+  <img src="docs/banner.svg" alt="saiki: every named color, in your terminal" width="880">
+</h1>
 
-> Every named color, in your terminal.
+<p align="center">
+  <strong>A fast color lookup CLI and library for the terminal.</strong><br>
+  Search 1,347 named colors by kanji, romaji or English, find the nearest name for any value,<br>
+  check contrast, and build palettes and scales.
+</p>
 
-A fast color lookup CLI and library: 1,347 named colors from Japanese traditional colors (日本の伝統色), CSS and the xkcd color survey, plus any collections of your own. Search by kanji, romaji or English, find the nearest named color for any value, check contrast, and build palettes and scales.
+<p align="center">
+  <a href="https://github.com/Layfate/saiki/releases/latest"><img src="https://img.shields.io/github/v/release/Layfate/saiki?style=flat-square&color=005CAF&label=release" alt="Latest release"></a>
+  <a href="https://github.com/Layfate/saiki/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/Layfate/saiki/ci.yml?branch=main&style=flat-square&label=CI" alt="CI status"></a>
+  <img src="https://img.shields.io/badge/node-%E2%89%A520.19-339933?style=flat-square&logo=node.js&logoColor=white" alt="Node.js 20.19 or newer">
+  <img src="https://img.shields.io/badge/types-TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="Written in TypeScript">
+  <img src="https://img.shields.io/badge/runtime%20deps-1-E16B8C?style=flat-square" alt="One runtime dependency">
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/Layfate/saiki?style=flat-square&color=7B90D2" alt="MIT license"></a>
+</p>
 
-Inspired by [antfu/iroiro](https://github.com/antfu/iroiro).
+<p align="center">
+  <a href="#features">Features</a> ·
+  <a href="#installation">Installation</a> ·
+  <a href="#usage">Usage</a> ·
+  <a href="#interactive-picker">Picker</a> ·
+  <a href="#library">Library</a> ·
+  <a href="#configuration">Configuration</a> ·
+  <a href="#contributing">Contributing</a>
+</p>
+
+<p align="center">
+  <img src="docs/demo.svg" alt="saiki sakura lists 桜 and 桜鼠; saiki #3a7bd5 shows every color format, contrast on white and black, tints, shades and the five nearest named colors" width="733">
+</p>
+
+## Table of contents
+
+- [Features](#features)
+- [Installation](#installation)
+- [Quick start](#quick-start)
+- [Usage](#usage)
+  - [Commands](#commands)
+  - [Global flags](#global-flags)
+  - [Palettes, scales and contrast](#palettes-scales-and-contrast)
+  - [Scripting](#scripting)
+- [Interactive picker](#interactive-picker)
+- [Library](#library)
+- [Configuration](#configuration)
+- [Collections](#collections)
+- [Terminal support](#terminal-support)
+- [Contributing](#contributing)
+- [Acknowledgements](#acknowledgements)
+- [License](#license)
+
+## Features
+
+- **1,347 named colors** in three collections: Japanese traditional colors (日本の伝統色), CSS Color 4 and the xkcd color survey. You can add your own as JSON.
+- **Fuzzy search in any script.** Type kanji (`桜`), romaji or English. Accents and romaji long vowels are folded, so `kobai`, `kōbai`, `kohbai` and `koubai` all find 紅梅.
+- **Reverse lookup.** Give it any color and get the nearest named colors, ranked by CIEDE2000 (ΔE2000).
+- **Every format.** Reads and writes hex, `rgb()`, `hsl()`, `hwb()`, `lab()`, `oklch()` and an approximate `cmyk()`. It also reads `lch()`, `oklab()` and `color()`.
+- **Contrast you can trust.** WCAG 2.x ratios with AA/AAA checks, and APCA Lc alongside.
+- **Palettes and scales in OKLCH.** Six harmony schemes, optionally snapped to real named colors, and Tailwind-style 50–950 scales.
+- **Export.** CSS variables, SCSS, a Tailwind v4 `@theme` block, or JSON.
+- **Interactive picker.** Filter as you type, preview, and press Enter to copy.
+- **Scriptable.** `--json` on every command (versioned with `"schema": 1`) and line-by-line stdin.
+- **Works in any terminal.** Truecolor, 256-color, 16-color or plain output, with fallback colors picked by perceptual distance. `NO_COLOR` and `FORCE_COLOR` are respected.
+- **Fast.** Cold start under 100 ms, and about 0.1 ms per nearest-color query. The only runtime dependency is [cac](https://github.com/cacjs/cac).
+
+## Installation
+
+```sh
+npm install -g saiki
+```
+
+Or run it without installing:
 
 ```sh
 npx saiki sakura
 ```
 
-```
-  ██████  #FEDFE1  Sakura        桜    jp  pink
-  ██████  #B19693  Sakuranezumi  桜鼠  jp  orange
-```
+Requires **Node.js 20.19 or newer**. Each [GitHub release](https://github.com/Layfate/saiki/releases/latest) also has the package tarball attached:
 
 ```sh
-npx saiki "#3a7bd5"
+npm install -g https://github.com/Layfate/saiki/releases/download/v0.1.0/saiki-0.1.0.tgz
 ```
 
-```
-  ████████████  #3A7BD5
-  rgb(58 123 213)   hsl(214.8 64.9% 53.1%)   hwb(214.8 22.7% 16.5%)
-  oklch(0.5862 0.1533 257.23)   lab(50.89 2.6 -53.35)   cmyk(72.8% 42.3% 0% 16.5%)
-  on white 4.22:1 AA-large Lc 68.8 · on black 4.97:1 AA Lc -32.9
-  tints ████████████████  shades ████████████████
-
-  nearest named
-  ██████  #3778BF  windows blue   xkcd  ΔE 2.97
-  ██████  #0D75F8  deep sky blue  xkcd  ΔE 3.80
-  ...
-```
-
-## Install
+## Quick start
 
 ```sh
-npm i -g saiki     # or: pnpm add -g saiki
+saiki sakura                  # search by name
+saiki 瑠璃                    # ...or by kanji
+saiki "#3a7bd5"               # a color: every format, contrast, nearest names
+saiki contrast white "#3a7bd5"
+saiki palette ruri --scheme triadic
+saiki scale nadeshiko
+saiki export sakura --to tailwind
+saiki                         # interactive picker
 ```
 
-Requires Node.js 20.19 or newer.
+`saiki <query>` decides what to do: input that parses as a color (`#abc`, `3a7bd5`, `rgb(…)`, `oklch(…)`) shows its details and nearest names, and anything else runs a fuzzy search.
 
-## Commands
+## Usage
 
-| Command | What it does |
+### Commands
+
+| Command | Description |
 |---|---|
-| `saiki <query>` | Smart default: a color shows `info` + nearest names; anything else runs a fuzzy `find`. With no arguments it opens `pick`, or reads stdin when piped. |
-| `saiki find <name>` | Fuzzy search over kanji, romaji, English names and hue tags. `kobai`, `kōbai`, `kohbai` and `koubai` all find 紅梅. |
+| `saiki <query>` | Smart default: color details for a color, fuzzy search for anything else. Opens the picker with no arguments, or reads stdin when it's piped. |
+| `saiki find <name>` | Fuzzy search over kanji, romaji, English names and hue tags. |
 | `saiki near <color>` | Nearest named colors, ranked by ΔE2000. |
-| `saiki info <color>` | Every format, WCAG + APCA contrast on white and black, tints and shades. |
-| `saiki contrast <fg> <bg>` | WCAG 2.x ratio with AA/AAA checks, plus APCA Lc. |
-| `saiki palette <color> [--scheme s] [--snap]` | Harmonies in OKLCH: `analogous` (default), `complementary`, `triadic`, `tetradic`, `split`, `mono`. `--snap` replaces each color with its nearest named color. |
-| `saiki scale <color>` | A Tailwind-style 50–950 scale in OKLCH. The input stays exact at its closest step. |
+| `saiki info <color>` | All formats, WCAG and APCA contrast on white and black, tints and shades. |
+| `saiki contrast <fg> <bg>` | WCAG ratio with AA / AA-large / AAA checks, plus APCA Lc and a usage hint. |
+| `saiki palette <color>` | Color harmonies in OKLCH. `--scheme analogous` (default), `complementary`, `triadic`, `tetradic`, `split` or `mono`; `--snap` replaces each color with its nearest named color. |
+| `saiki scale <color>` | A 50–950 scale in OKLCH. The input stays exact at the step closest to its lightness. |
 | `saiki random [-n 5]` | Random named colors. |
 | `saiki list` | Every color in the selected collections. |
-| `saiki collections` | The collections available, built-in and custom. |
-| `saiki pick` | Interactive picker (see below). |
-| `saiki export <query\|color> --to css\|scss\|tailwind\|json` | Export the matches for a name, or the 50–950 scale of a color (`--scale` for the scale of a name's top match, `--name` to name it). |
+| `saiki collections` | Built-in and custom collections. |
+| `saiki pick` | The [interactive picker](#interactive-picker). |
+| `saiki export <query\|color>` | `--to css`, `scss`, `tailwind` or `json`. Exports a name's matches, or a color's 50–950 scale (`--scale` for the top match's scale, `--name` to name it). |
 
-Colors can be given as `#abc`, `#3a7bd5`, `3a7bd5`, `rgb()`, `hsl()`, `hwb()`, `lab()`, `lch()`, `oklab()`, `oklch()`, `color()`, `cmyk()`, or as a name (`saiki scale ruri`).
+Anywhere a color is expected you can also pass a name: `saiki scale ruri`, `saiki contrast white kurenai`.
 
 ### Global flags
 
-| Flag | |
+| Flag | Description |
 |---|---|
-| `--collection jp,css,xkcd` | Collections to use: ids, custom ids, or a path to a `.json` file |
-| `--limit N` | Max results (default 10) |
-| `--format hex\|rgb\|hsl\|hwb\|lab\|oklch\|cmyk` | Format of the value column, JSON `value` fields and `--copy` |
-| `--lang en\|native` | Show the romanized or the native name first |
-| `--json` | Machine-readable output. Every payload carries `"schema": 1` |
+| `--collection <ids>` | Comma-separated collection ids (`jp,css,xkcd`), custom ids, or a path to a `.json` file |
+| `--limit <n>` | Maximum number of results (default `10`) |
+| `--format <format>` | `hex`, `rgb`, `hsl`, `hwb`, `lab`, `oklch` or `cmyk`, for the value column, JSON `value` fields and `--copy` |
+| `--lang <lang>` | `en` shows the romanized name first, `native` shows 漢字 first |
+| `--json` | Machine-readable output |
 | `--copy` | Copy the main result to the clipboard |
-| `--no-color` | Disable color (`NO_COLOR` and `FORCE_COLOR=0..3` are respected too) |
+| `--no-color` | Plain output |
 
-### Piping
+### Palettes, scales and contrast
+
+<p align="center">
+  <img src="docs/palette.svg" alt="A triadic palette of Ruri snapped to Japanese colors, and the 50–950 scale of Nadeshiko" width="632">
+</p>
+
+<p align="center">
+  <img src="docs/contrast.svg" alt="saiki contrast white #3a7bd5: WCAG 4.22:1, AA-large, APCA Lc -74.3" width="632">
+</p>
+
+Export straight into a stylesheet:
+
+```console
+$ saiki export sakura --to tailwind
+@theme {
+  --color-sakura: #FEDFE1;
+  --color-sakuranezumi: #B19693;
+}
+
+$ saiki export "#3a7bd5" --to css --name brand
+:root {
+  --brand-50: #F1F6FD;
+  --brand-100: #DFEBFB;
+  …
+  --brand-950: #0A2345;
+}
+```
+
+### Scripting
+
+Every command accepts `--json`. Payloads carry `"schema": 1`, so scripts can rely on their shape:
+
+```sh
+saiki near "#3a7bd5" --json | jq -r '.results[0].name'   # windows blue
+```
+
+Pipe in colors or names, one per line:
 
 ```sh
 printf 'ruri\n#ff0000\n' | saiki
-cat colors.txt | saiki --json
+cat brand-colors.txt | saiki --json > report.json
 ```
 
-Each line is a color or a name, handled the same way as the smart default.
+## Interactive picker
 
-### Picker
+<p align="center">
+  <img src="docs/pick.svg" alt="The saiki picker filtering for 'ao', with Aotake 青竹 selected and its details in a side panel" width="919">
+</p>
 
-`saiki pick` (or plain `saiki` in a terminal) opens a full-screen list that filters as you type, with a detail panel on terminals that are 90 or more columns wide.
+Run `saiki pick`, or just `saiki` in a terminal. The list filters as you type, and the side panel (on terminals 90 or more columns wide) shows the selected color.
 
-| Key | |
+| Key | Action |
 |---|---|
-| type / Backspace / Ctrl+U | Edit the filter |
-| ↑ ↓, Ctrl+P / Ctrl+N, PgUp / PgDn, Home / End | Move |
-| Tab | Cycle the copy format |
-| Shift+Tab | Cycle the collection filter |
-| Enter | Copy the value and exit |
-| Esc / Ctrl+C | Quit |
+| Type, <kbd>Backspace</kbd>, <kbd>Ctrl</kbd>+<kbd>U</kbd> | Edit the filter |
+| <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>Ctrl</kbd>+<kbd>P</kbd> / <kbd>N</kbd>, <kbd>PgUp</kbd> <kbd>PgDn</kbd>, <kbd>Home</kbd> <kbd>End</kbd> | Move |
+| <kbd>Tab</kbd> | Cycle the copy format |
+| <kbd>Shift</kbd>+<kbd>Tab</kbd> | Cycle the collection filter |
+| <kbd>Enter</kbd> | Copy the value and exit |
+| <kbd>Esc</kbd>, <kbd>Ctrl</kbd>+<kbd>C</kbd> | Quit |
 
-## Terminal support
+The terminal is always restored, including on <kbd>Ctrl</kbd>+<kbd>C</kbd> and resize.
 
-Color depth is detected in this order: `NO_COLOR` → `FORCE_COLOR` → truecolor hints (`COLORTERM`, Windows Terminal, iTerm, VS Code, WezTerm, …) → `TERM=*256*` → 16 colors on a TTY → plain. On 256- and 16-color terminals each swatch uses the palette entry nearest in OKLab, so colors still look right. Swatch labels are black or white, whichever has more APCA contrast. A swatch never stands alone: the hex and name are always printed next to it.
+## Library
 
-Clipboard: `clip.exe` on Windows, `pbcopy` on macOS, `wl-copy` / `xclip` / `xsel` on Linux, and OSC 52 as a fallback, which also works over SSH in terminals that support it.
+```sh
+npm install saiki
+```
 
-## Config and custom collections
+```ts
+import { contrast, find, format, info, nearest, palette, parse, scale } from 'saiki'
 
-Config lives in `$XDG_CONFIG_HOME/saiki/` (default `~/.config/saiki/`; on Windows, `%USERPROFILE%\.config\saiki\`). `SAIKI_CONFIG_DIR` overrides it.
+find('sakura', { limit: 5 }) // ScoredColor[]
+nearest('#3a7bd5', { k: 5 }) // { color, deltaE }[]
+contrast('#fff', '#3a7bd5') // { wcag: 4.22, apca: -74.3, aa: false, aaLarge: true, … }
+palette('#3a7bd5', 'triadic', { snap: true }) // { hex, named?, deltaE? }[]
+scale('#3a7bd5') // { 50: '#F1F6FD', …, 950: '#0A2345' }
+format('#3a7bd5', 'oklch') // 'oklch(0.5862 0.1533 257.23)'
+parse('oklch(0.59 0.15 258)') // '#3F7CD5'
+info('#3a7bd5') // all formats, contrast on white/black, tints and shades
+```
 
-`config.json`:
+The `saiki` entry searches every bundled collection by default. To bundle only the data you need, import the data-free core and individual collections:
+
+```ts
+import { find, nearest } from 'saiki/core'
+import { jp } from 'saiki/data/jp'
+
+find('ruri', { collections: [jp] })
+nearest('#3a7bd5', { collections: [jp], k: 3 })
+```
+
+Every function is pure and synchronous, with no I/O. Functions that take a color accept any format `parse()` understands, and throw a `TypeError` for invalid input. Full type definitions are included.
+
+## Configuration
+
+saiki reads `config.json` and custom collections from `$XDG_CONFIG_HOME/saiki/`, which defaults to `~/.config/saiki/` (`%USERPROFILE%\.config\saiki\` on Windows). Set `SAIKI_CONFIG_DIR` to use another folder.
 
 ```json
 {
@@ -114,7 +236,9 @@ Config lives in `$XDG_CONFIG_HOME/saiki/` (default `~/.config/saiki/`; on Window
 }
 ```
 
-Every `*.json` in `collections/` is loaded as a custom collection. A file can be a plain array (the id comes from the file name) or an object:
+### Custom collections
+
+Every `*.json` file in the `collections/` folder becomes a collection. You can also pass a file directly with `--collection ./brand.json`:
 
 ```json
 {
@@ -127,63 +251,67 @@ Every `*.json` in `collections/` is loaded as a custom collection. A file can be
 }
 ```
 
-`hex` takes any color format saiki understands. Problems are reported all at once, with their location:
+A plain array of colors works too; the file name then becomes the id. `hex` accepts any color format saiki understands. Mistakes are all reported at once, with their location:
 
-```
+```console
+$ saiki --collection ./brand.json find ocean
 saiki: Invalid collection file:
-  • brand.json: colors[1] ("Broken"): "#12345G" is not a valid color
-  • brand.json: colors[2] is missing a "name"
+  • ./brand.json: colors[1] ("Broken"): "#12345G" is not a valid color
+  • ./brand.json: colors[2] is missing a "name"
 ```
-
-## Library
-
-```ts
-import { contrast, find, format, info, nearest, palette, parse, scale } from 'saiki'
-
-find('sakura', { limit: 5 }) // ScoredColor[]
-nearest('#3a7bd5', { k: 5 }) // { color, deltaE }[]
-contrast('#fff', '#3a7bd5') // { wcag: 4.22, apca: -74.3, aa, aaLarge, aaa, aaaLarge }
-palette('#3a7bd5', 'triadic', { snap: true }) // { hex, named?, deltaE? }[]
-scale('#3a7bd5') // { 50: '#F1F6FD', …, 950: '#0A2345' }
-format('#3a7bd5', 'oklch') // 'oklch(0.5862 0.1533 257.23)'
-parse('oklch(0.59 0.15 258)') // '#3F7CD5'
-info('#3a7bd5') // formats, contrast on white/black, tints, shades
-```
-
-The `saiki` entry searches every bundled collection by default. To ship only the data you need, use the data-free core with individual collections:
-
-```ts
-import { find, nearest } from 'saiki/core'
-import { jp } from 'saiki/data/jp'
-
-find('ruri', { collections: [jp] })
-nearest('#3a7bd5', { collections: [jp], k: 3 })
-```
-
-Every function is pure and synchronous. Functions that take a color accept any format `parse` understands, and throw a `TypeError` on invalid input.
 
 ## Collections
 
 | id | Collection | Colors | Source |
-|---|---|---|---|
-| `jp` | Japanese traditional colors (日本の伝統色) | 250 | [iroiro](https://github.com/antfu/iroiro) (MIT), values from *The Traditional Colors of Japan* (PIE BOOKS, 2007) |
-| `css` | CSS Color Module Level 4 named colors | 148 | W3C |
+|---|---|---:|---|
+| `jp` | Japanese traditional colors (日本の伝統色) | 250 | [iroiro](https://github.com/antfu/iroiro) (MIT), citing *The Traditional Colors of Japan* (PIE BOOKS, 2007) |
+| `css` | CSS Color Module Level 4 named colors | 148 | [W3C](https://www.w3.org/TR/css-color-4/#named-colors) |
 | `xkcd` | xkcd color survey | 949 | [xkcd.com/color/rgb](https://xkcd.com/color/rgb/) (CC0) |
 
-Full attributions: [`data/LICENSES.md`](data/LICENSES.md).
+Full attributions are in [`data/LICENSES.md`](data/LICENSES.md).
 
-## Development
+## Terminal support
+
+| | |
+|---|---|
+| **Color depth** | Detected in this order: `NO_COLOR` → `FORCE_COLOR=0..3` → truecolor hints (`COLORTERM`, Windows Terminal, iTerm2, VS Code, WezTerm, Ghostty, kitty…) → `TERM=*256*` → 16 colors on a TTY → plain. |
+| **Fallback** | On 256- and 16-color terminals, each color maps to the palette entry nearest in OKLab, so swatches still look right. |
+| **Readability** | Swatch labels are black or white, whichever has more APCA contrast. A swatch never stands alone: its hex and name are always printed beside it. |
+| **Clipboard** | `clip.exe` on Windows, `pbcopy` on macOS, `wl-copy` / `xclip` / `xsel` on Linux, with OSC 52 as a fallback (works over SSH in supporting terminals). |
+| **Platforms** | Tested in CI on Windows, macOS and Linux. |
+
+## Contributing
+
+Issues and pull requests are welcome. To work on saiki locally (Node.js 22.18+ and pnpm):
 
 ```sh
+git clone https://github.com/Layfate/saiki.git
+cd saiki
 pnpm install
-pnpm build:data   # regenerate src/data/*.ts from data/raw/
-pnpm build
-pnpm test
-pnpm check        # everything CI runs
+pnpm check         # data check, typecheck, lint, build and tests: everything CI runs
 ```
 
-Development needs Node.js 22.18 or newer. Releases go through `pnpm release` (bumpp): pushing a `v*` tag publishes to npm with provenance (this needs the `NPM_TOKEN` secret) and creates a GitHub release.
+| Script | What it does |
+|---|---|
+| `pnpm build:data` | Regenerates `src/data/*.ts` from the untouched sources in `data/raw/` |
+| `pnpm build` | Builds `dist/` with tsdown |
+| `pnpm test` | Runs vitest (the CLI tests need a build first) |
+| `pnpm docs:images` | Re-renders the README screenshots in `docs/` from real CLI output |
+| `pnpm release` | Bumps the version; pushing the `v*` tag publishes the release |
+
+The project layout and design notes are in [IMPLEMENTATION.md](IMPLEMENTATION.md).
+
+## Acknowledgements
+
+- [antfu/iroiro](https://github.com/antfu/iroiro), which started this, and its Japanese color data
+- [culori](https://culorijs.org) for the color math, bundled into the build
+- [APCA](https://github.com/Myndex/apca-w3) for the perceptual contrast model
+- [xkcd](https://xkcd.com/color/rgb/) for the color survey
 
 ## License
 
-MIT
+[MIT](LICENSE). Color data and bundled code keep their own licenses; see [data/LICENSES.md](data/LICENSES.md).
+
+<p align="center">
+  <sub>If saiki is useful to you, a ⭐ on <a href="https://github.com/Layfate/saiki">GitHub</a> helps other people find it.</sub>
+</p>

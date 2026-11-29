@@ -54,7 +54,8 @@
     "lint": "eslint .",
     "release": "bumpp",
     "prepublishOnly": "pnpm build",
-    "check": "pnpm build:data --check && pnpm typecheck && pnpm lint && pnpm build && pnpm test"
+    "check": "pnpm build:data --check && pnpm typecheck && pnpm lint && pnpm build && pnpm test",
+    "docs:images": "tsx scripts/docs-images.ts"
   },
   "dependencies": {
     "cac": "^7.1.1"

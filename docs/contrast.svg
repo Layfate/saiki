@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="632" height="169" viewBox="0 0 632 169" role="img" aria-label="saiki">
+<title>saiki</title>
+<rect x="0.5" y="0.5" width="631" height="168" rx="10" fill="#0D1117" stroke="#30363D"/>
+<path d="M10.5 0.5h611a10 10 0 0 1 10 10v20h-631v-20a10 10 0 0 1 10-10z" fill="#161B22"/>
+<line x1="0.5" y1="30.5" x2="631.5" y2="30.5" stroke="#30363D"/>
+<circle cx="20" cy="15.5" r="5.5" fill="#FF5F57"/><circle cx="38" cy="15.5" r="5.5" fill="#FEBC2E"/><circle cx="56" cy="15.5" r="5.5" fill="#28C840"/>
+<text x="316" y="20" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" text-anchor="middle">saiki</text>
+<g font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" xml:space="preserve">
+<text x="20.0" y="59" fill="#7EE787">❯</text>
+<text x="36.9 45.3 53.8 62.3 70.7" y="59" fill="#C9D1D9" font-weight="700">saiki</text>
+<text x="87.6 96.0 104.5 112.9 121.4 129.8 138.3 146.8" y="59" fill="#C9D1D9" font-weight="700">contrast</text>
+<text x="163.6 172.1 180.5 189.0 197.4" y="59" fill="#C9D1D9" font-weight="700">white</text>
+<text x="214.3 222.8 231.2 239.7 248.1 256.6 265.0 273.5 281.9" y="59" fill="#C9D1D9" font-weight="700">"#3a7bd5"</text>
+<rect x="36.9" y="65" width="194.3" height="21" fill="#3A7BD5"/>
+<text x="53.8 62.3 70.7" y="80" fill="#FFFFFF">The</text>
+<text x="87.6 96.0 104.5 112.9 121.4" y="80" fill="#FFFFFF">quick</text>
+<text x="138.3 146.8 155.2 163.6 172.1" y="80" fill="#FFFFFF">brown</text>
+<text x="189.0 197.4 205.9" y="80" fill="#FFFFFF">fox</text>
+<text x="36.9 45.3 53.8 62.3 70.7 79.1 87.6" y="101" fill="#C9D1D9">#FFFFFF</text>
+<text x="104.5 112.9" y="101" fill="#C9D1D9">on</text>
+<text x="129.8 138.3 146.8 155.2 163.6 172.1 180.5" y="101" fill="#C9D1D9">#3A7BD5</text>
+<text x="36.9 45.3 53.8 62.3" y="122" fill="#C9D1D9">WCAG</text>
+<text x="79.1 87.6 96.0 104.5 112.9 121.4" y="122" fill="#C9D1D9" font-weight="700">4.22:1</text>
+<text x="146.8 155.2 163.6 172.1 180.5 189.0 197.4 205.9" y="122" fill="#EAB308">AA-large</text>
+<text x="239.7 248.1" y="122" fill="#C9D1D9">AA</text>
+<text x="265.0" y="122" fill="#EF4444">✗</text>
+<text x="290.4 298.8" y="122" fill="#C9D1D9">AA</text>
+<text x="315.8 324.2 332.6 341.1 349.5" y="122" fill="#C9D1D9">large</text>
+<text x="366.4" y="122" fill="#22C55E">✓</text>
+<text x="391.8 400.2 408.7" y="122" fill="#C9D1D9">AAA</text>
+<text x="425.6" y="122" fill="#EF4444">✗</text>
+<text x="450.9 459.4 467.8" y="122" fill="#C9D1D9">AAA</text>
+<text x="484.7 493.2 501.6 510.1 518.5" y="122" fill="#C9D1D9">large</text>
+<text x="535.4" y="122" fill="#EF4444">✗</text>
+<text x="36.9 45.3 53.8 62.3" y="143" fill="#C9D1D9">APCA</text>
+<text x="79.1 87.6" y="143" fill="#C9D1D9" font-weight="700">Lc</text>
+<text x="104.5 112.9 121.4 129.8 138.3" y="143" fill="#C9D1D9" font-weight="700">-74.3</text>
+<text x="163.6 172.1 180.5 189.0 197.4 205.9 214.3" y="143" fill="#C9D1D9" fill-opacity="0.55">content</text>
+<text x="231.2 239.7 248.1 256.6" y="143" fill="#C9D1D9" fill-opacity="0.55">text</text>
+<text x="273.5" y="143" fill="#C9D1D9" fill-opacity="0.55">≥</text>
+<text x="290.4 298.8 307.3 315.8" y="143" fill="#C9D1D9" fill-opacity="0.55">24px</text>
+<text x="332.6 341.1" y="143" fill="#C9D1D9" fill-opacity="0.55">or</text>
+<text x="358.0 366.4 374.9 383.3" y="143" fill="#C9D1D9" fill-opacity="0.55">bold</text>
+<text x="400.2" y="143" fill="#C9D1D9" fill-opacity="0.55">≥</text>
+<text x="417.1 425.6 434.0 442.5" y="143" fill="#C9D1D9" fill-opacity="0.55">16px</text>
+</g>
+</svg>
