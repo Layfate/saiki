@@ -121,7 +121,7 @@ function scoreKey(q: string, qWords: string[], key: IndexedKey): number {
     s = 300 - Math.min(50, k.length - q.length)
   else if (k.includes(q))
     s = 250 - Math.min(50, k.length - q.length)
-  else if (q.length >= 2)
+  else if (q.length >= 3)
     s = subsequence(q, k)
   if (s === 0)
     return 0

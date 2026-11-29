@@ -20,19 +20,19 @@ export function configDir(env: Record<string, string | undefined>): string {
   return join(base, 'saiki')
 }
 
-function readJson(path: string): unknown {
+function readJson(path: string, label = path): unknown {
   let text: string
   try {
     text = readFileSync(path, 'utf8')
   }
   catch (e) {
-    throw new CliError(`Could not read ${path}: ${(e as Error).message}`)
+    throw new CliError(`Could not read ${label}: ${(e as Error).message}`)
   }
   try {
     return JSON.parse(text.replace(/^\uFEFF/, ''))
   }
   catch (e) {
-    throw new CliError(`${path} is not valid JSON: ${(e as Error).message}`)
+    throw new CliError(`${label} is not valid JSON: ${(e as Error).message}`)
   }
 }
 
@@ -87,8 +87,8 @@ export function loadConfig(dir: string): Config {
  * Load a user collection file. Accepts either an array of colors or
  * `{ "id": "brand", "title": "Brand colors", "colors": [...] }`.
  */
-export function loadCollectionFile(path: string): Collection {
-  const raw = readJson(path)
+export function loadCollectionFile(path: string, label = path): Collection {
+  const raw = readJson(path, label)
   const fileId = basename(path).replace(/\.json$/i, '').toLowerCase().replace(/[^a-z0-9-]+/g, '-')
   let id = fileId
   let title = fileId
@@ -101,9 +101,9 @@ export function loadCollectionFile(path: string): Collection {
       title = o.title
     colors = o.colors
     if (colors === undefined)
-      throw new CliError(`${path}: missing "colors" array. Expected { "id": "${id}", "colors": [{ "name": "Ocean", "hex": "#0077BE" }] }`)
+      throw new CliError(`${label}: missing "colors" array. Expected { "id": "${id}", "colors": [{ "name": "Ocean", "hex": "#0077BE" }] }`)
   }
-  const { collection, errors } = normalizeCollection(id, title, colors, path)
+  const { collection, errors } = normalizeCollection(id, title, colors, label)
   if (errors.length) {
     const shown = errors.slice(0, 10)
     const more = errors.length > shown.length
@@ -112,7 +112,7 @@ export function loadCollectionFile(path: string): Collection {
     throw new CliError(`Invalid collection file:\n${shown.map(e => `  • ${e}`).join('\n')}${more}`)
   }
   if (!collection.colors.length)
-    throw new CliError(`${path}: the collection has no colors`)
+    throw new CliError(`${label}: the collection has no colors`)
   return collection
 }
 
@@ -137,7 +137,8 @@ export function selectCollections(spec: string[] | undefined, available: Collect
   const out: Collection[] = []
   for (const item of spec.flatMap(s => s.split(',')).map(s => s.trim()).filter(Boolean)) {
     if (/\.json$/i.test(item) || item.includes('/') || item.includes('\\')) {
-      out.push(loadCollectionFile(resolve(item)))
+      // Report errors against the path as the user typed it.
+      out.push(loadCollectionFile(resolve(item), item))
       continue
     }
     const found = available.find(c => c.id === item.toLowerCase())

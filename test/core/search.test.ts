@@ -51,6 +51,13 @@ describe('find', () => {
     }).map(c => c.id)).toEqual(['jp/kohbai'])
   })
 
+  it('does not fuzzy-match very short queries', () => {
+    const ids = find('ao', { collections: builtinCollections, limit: Infinity }).map(c => c.id)
+    expect(ids).toContain('jp/aotake')
+    expect(ids).not.toContain('css/maroon')
+    expect(ids).not.toContain('xkcd/mahogany')
+  })
+
   it('breaks ties by collection order', () => {
     const r = find('pink', {
       collections: [css, xkcd],
