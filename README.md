@@ -81,7 +81,7 @@ npx saiki sakura
 Requires **Node.js 20.19 or newer**. Each [GitHub release](https://github.com/Layfate/saiki/releases/latest) also has the package tarball attached:
 
 ```sh
-npm install -g https://github.com/Layfate/saiki/releases/download/v0.1.0/saiki-0.1.0.tgz
+npm install -g https://github.com/Layfate/saiki/releases/download/v0.2.0/saiki-0.2.0.tgz
 ```
 
 ## Quick start

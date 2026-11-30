@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.0 (unreleased)
+## 0.2.0 (2026-11-30)
 
 - **English names for all 250 Japanese colors.** `saiki cherry blossom` finds 桜, and listings show `Sakura  桜 · Cherry blossom`. Exact English names still rank English-named collections first (`violet` → CSS).
 - **`contrast --fix [target]`** suggests the closest color that passes AA (default), `aa-large`, `aaa`, any ratio, or an APCA level like `lc60`, keeping the hue. It also lists the closest named colors that pass. `--adjust bg` changes the background instead. `--copy` copies the fix.
