@@ -13,14 +13,21 @@
 <text x="104.5 112.9 121.4 129.8 138.3 146.8 155.2" y="80" fill="#C9D1D9">#FEDFE1</text>
 <text x="180.5 189.0 197.4 205.9 214.3 222.8" y="80" fill="#C9D1D9" font-weight="700">Sakura</text>
 <text x="298.8" y="80" fill="#C9D1D9">桜</text>
-<text x="349.5 358.0" y="80" fill="#C9D1D9" fill-opacity="0.55">jp</text>
-<text x="383.3 391.8 400.2 408.7" y="80" fill="#C9D1D9" fill-opacity="0.55">pink</text>
+<text x="324.2" y="80" fill="#C9D1D9">·</text>
+<text x="341.1 349.5 358.0 366.4 374.9 383.3" y="80" fill="#C9D1D9">Cherry</text>
+<text x="400.2 408.7 417.1 425.6 434.0 442.5 450.9" y="80" fill="#C9D1D9">blossom</text>
+<text x="535.4 543.9" y="80" fill="#C9D1D9" fill-opacity="0.55">jp</text>
+<text x="569.3 577.7 586.1 594.6" y="80" fill="#C9D1D9" fill-opacity="0.55">pink</text>
 <rect x="36.9" y="86" width="50.7" height="21" fill="#B19693"/>
 <text x="104.5 112.9 121.4 129.8 138.3 146.8 155.2" y="101" fill="#C9D1D9">#B19693</text>
 <text x="180.5 189.0 197.4 205.9 214.3 222.8 231.2 239.7 248.1 256.6 265.0 273.5" y="101" fill="#C9D1D9" font-weight="700">Sakuranezumi</text>
 <text x="298.8 315.8" y="101" fill="#C9D1D9">桜鼠</text>
-<text x="349.5 358.0" y="101" fill="#C9D1D9" fill-opacity="0.55">jp</text>
-<text x="383.3 391.8 400.2 408.7 417.1 425.6" y="101" fill="#C9D1D9" fill-opacity="0.55">orange</text>
+<text x="341.1" y="101" fill="#C9D1D9">·</text>
+<text x="358.0 366.4 374.9 383.3 391.8 400.2" y="101" fill="#C9D1D9">Cherry</text>
+<text x="417.1 425.6 434.0 442.5 450.9 459.4 467.8" y="101" fill="#C9D1D9">blossom</text>
+<text x="484.7 493.2 501.6 510.1" y="101" fill="#C9D1D9">gray</text>
+<text x="535.4 543.9" y="101" fill="#C9D1D9" fill-opacity="0.55">jp</text>
+<text x="569.3 577.7 586.1 594.6 603.0 611.5" y="101" fill="#C9D1D9" fill-opacity="0.55">orange</text>
 <text x="20.0" y="143" fill="#7EE787">❯</text>
 <text x="36.9 45.3 53.8 62.3 70.7" y="143" fill="#C9D1D9" font-weight="700">saiki</text>
 <text x="87.6 96.0 104.5 112.9 121.4 129.8 138.3 146.8 155.2" y="143" fill="#C9D1D9" font-weight="700">"#3a7bd5"</text>

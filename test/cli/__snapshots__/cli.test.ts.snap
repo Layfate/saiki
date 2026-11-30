@@ -1,5 +1,22 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
+exports[`commands > contrast --fix 1`] = `
+"
+  #8A8A8A on #FFFFFF
+  WCAG 3.45:1  AA-large   AA ✗  AA large ✓  AAA ✗  AAA large ✗
+  APCA Lc 62.1  content text ≥ 24px or bold ≥ 16px
+
+  fix for AA (4.5:1): darker text, same hue
+  #767676  4.54:1  Lc 71.6  ΔE 7.59
+
+  closest named colors that pass
+  #696969  dimgray                   css  5.49:1  ΔE 13.03
+  #656765  Nibi      鈍 · Dull gray  jp   5.70:1  ΔE 14.23
+  #577C8A  Masuhana  舛花            jp   4.51:1  ΔE 14.85
+
+"
+`;
+
 exports[`commands > contrast 1`] = `
 "
   #FFFFFF on #3A7BD5
@@ -21,6 +38,18 @@ $brand-700: #2C63B0;
 $brand-800: #255392;
 $brand-900: #234679;
 $brand-950: #0A2345;
+"
+`;
+
+exports[`commands > mix 1`] = `
+"
+  mix #FFFFFF → #FF0000, 4 steps in oklab
+
+  #FFFFFF  white      css   ΔE 0.00
+  #FFC1B6  pale rose  xkcd  ΔE 5.73
+  #FF7E6C  salmon     css   ΔE 1.59
+  #FF0000  red        css   ΔE 0.00
+
 "
 `;
 
@@ -65,8 +94,8 @@ exports[`commands > scale 1`] = `
 
 exports[`smart default > searches names 1`] = `
 "
-  #FEDFE1  Sakura        桜    jp  pink
-  #B19693  Sakuranezumi  桜鼠  jp  orange
+  #FEDFE1  Sakura        桜 · Cherry blossom         jp  pink
+  #B19693  Sakuranezumi  桜鼠 · Cherry blossom gray  jp  orange
 
 "
 `;

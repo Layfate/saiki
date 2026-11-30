@@ -244,6 +244,8 @@ saiki/
 
 ## 9. Milestones
 
+> **Status:** M0–M5 all shipped together as 0.1.0 (2026-11-29), so the version numbers below are historical. 0.2.0 is described under [0.2.0](#020-english-names-accessibility-images) at the end of this section.
+
 ### M0: Scaffold (½ day)
 - `git init`, pnpm, TS, tsdown, vitest, eslint, CI on a matrix of {windows, macos, ubuntu} × Node {20, 22}.
 - **Done when:** `pnpm build && pnpm test` passes in CI.
@@ -285,9 +287,19 @@ saiki/
 - README with a GIF of the picker, a library API reference, `data/LICENSES.md`.
 - Publish through GitHub Actions with provenance.
 
+### 0.2.0: English names, accessibility, images
+- English glosses for every `jp` color (`data/raw/jp-en.json`, keyed by kanji; `build:data` fails if it drifts from the iroiro source).
+- `contrast --fix`: binary search on OKLCH lightness in both directions, keeping hue and as much chroma as sRGB allows; the smaller ΔE2000 change wins. Also lists the closest named colors that pass.
+- `cvd`: Machado et al. (2009) matrices at severity 1 in linear sRGB, plus achromatopsia as luminance. Conflicts (ΔE2000 < 8 where the originals were ≥ 8) are checked for the three dichromacies only.
+- `mix` / `gradient` in OKLab or OKLCH (shorter hue arc; grays borrow the other color's hue).
+- `from <image>`: PNG decoded with `node:zlib` (all color types and bit depths, Adam7, tRNS), JPEG with bundled jpeg-js in a lazy chunk. 15-bit histogram, then weighted k-means in OKLab with deterministic farthest-point seeding.
+- **Done when:** `pnpm check` passes; the PNG decoder matches Pillow byte for byte on the fixtures; cold start is unchanged.
+
 ### Later (optional)
 - **Web companion:** static site (Vite) that reuses `src/core`, with shareable URLs like `saiki.app/#3a7bd5`.
-- Image palette extraction: `saiki from photo.jpg` (k-means in OKLab, then snap to named colors).
+- ~~Image palette extraction~~: shipped in 0.2.0 as `saiki from`.
+- Alpha channel support (parse, format, contrast over a background, export).
+- Shell completions (`saiki completion bash|zsh|fish|pwsh`) and more export targets (W3C design tokens, GIMP `.gpl`).
 - More collections (RAL-free/open sets, Wikipedia color lists, a Filipino *kulay* set if a good source turns up).
 - Editor extensions (VS Code hover: nearest named color for any hex in the code).
 
@@ -334,4 +346,5 @@ Where the build differs from the plan above, and why:
 - **Extra command:** `saiki collections` lists built-in and custom collections.
 - **Config dir:** `$XDG_CONFIG_HOME/saiki` or `~/.config/saiki` on every OS; `SAIKI_CONFIG_DIR` overrides it (the tests use this).
 - **`cn`:** not included; the license question (§11) is still open.
-- **English glosses** for `jp` aren't in the iroiro source, so `en` is empty for now. The schema and search already support it.
+- **English glosses** for `jp` aren't in the iroiro source, so saiki ships its own (0.2.0). They're literal or common translations (蘇芳 → Sappanwood, 瓶覗 → Glimpse into the vat). Names that are proper nouns or have no good English stay romanized (Onando, Asagi). In listings the gloss follows the kanji, and in search an English match scores 10 lower than a native name match, so `violet` still puts CSS `violet` above 菫.
+- **jpeg-js** is a devDependency bundled like culori, so the package keeps a single runtime dependency. Only `jpeg-js/lib/decoder.js` is imported, into its own chunk, which only `saiki from` loads.

@@ -27,8 +27,22 @@ const sources: Source[] = [
   {
     id: 'jp',
     title: 'Japanese traditional colors (日本の伝統色)',
-    load: () => (JSON.parse(raw('iroiro-colors.json')) as { name: string, romanized: string, value: string }[])
-      .map(c => ({ name: c.name, romanized: c.romanized, hex: c.value })),
+    load: () => {
+      const colors = JSON.parse(raw('iroiro-colors.json')) as { name: string, romanized: string, value: string }[]
+      // English glosses are written for saiki and keyed by kanji, so every color must have exactly one.
+      const glosses = JSON.parse(raw('jp-en.json')) as Record<string, string>
+      const names = new Set(colors.map(c => c.name))
+      const missing = colors.filter(c => !glosses[c.name]).map(c => c.name)
+      const extra = Object.keys(glosses).filter(k => !names.has(k))
+      if (missing.length || extra.length)
+        throw new Error(`data/raw/jp-en.json is out of sync. Missing: ${missing.join(' ') || '-'}. Unknown: ${extra.join(' ') || '-'}`)
+      return colors.map(c => ({
+        name: c.name,
+        romanized: c.romanized,
+        en: glosses[c.name],
+        hex: c.value,
+      }))
+    },
     license: [
       '### `jp`: Japanese traditional colors',
       '',
@@ -39,6 +53,8 @@ const sources: Source[] = [
       '```',
       '',
       'The color values cite *The Traditional Colors of Japan* (PIE BOOKS, 2007).',
+      '',
+      'The English glosses (`data/raw/jp-en.json`) were written for saiki and are covered by its MIT License.',
     ].join('\n'),
   },
   {
@@ -149,6 +165,14 @@ emit('data/LICENSES.md', [
   '',
   '```',
   readFileSync(join(root, 'node_modules/culori/LICENSE'), 'utf8').trim(),
+  '```',
+  '',
+  '### jpeg-js',
+  '',
+  'The JPEG decoder from [jpeg-js](https://github.com/jpeg-js/jpeg-js) is bundled into `dist/` (used by `saiki from`), under the BSD 3-Clause License:',
+  '',
+  '```',
+  readFileSync(join(root, 'node_modules/jpeg-js/LICENSE'), 'utf8').trim(),
   '```',
   '',
 ].join('\n'))

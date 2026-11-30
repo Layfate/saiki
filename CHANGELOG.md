@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.2.0 (unreleased)
+
+- **English names for all 250 Japanese colors.** `saiki cherry blossom` finds 桜, and listings show `Sakura  桜 · Cherry blossom`. Exact English names still rank English-named collections first (`violet` → CSS).
+- **`contrast --fix [target]`** suggests the closest color that passes AA (default), `aa-large`, `aaa`, any ratio, or an APCA level like `lc60`, keeping the hue. It also lists the closest named colors that pass. `--adjust bg` changes the background instead. `--copy` copies the fix.
+- **`saiki cvd <colors…>`** simulates protanopia, deuteranopia, tritanopia (Machado et al. 2009) and achromatopsia, and flags pairs that become hard to tell apart (exit code 1 if any).
+- **`saiki mix <a> <b>`** mixes in OKLab or OKLCH, with `--ratio` or `--steps` for a gradient.
+- **`saiki from <image>`** extracts the dominant colors of a PNG or JPEG (weighted k-means in OKLab, deterministic) with shares and nearest names, `--snap`, and `--to css|scss|tailwind|json`. The JPEG decoder (jpeg-js, BSD-3-Clause) is bundled and loaded only by this command.
+- Library: `fixContrast`, `parseContrastTarget`, `meetsTarget`, `passingNamed`, `mix`, `gradient`, `simulateCvd`, `cvdConflicts` and `extractPalette`.
+- JSON output stays `"schema": 1`; new commands and the `fix` field on `contrast` add to it.
+- Searching for a hue word (`purple`) now also matches Japanese colors whose English name contains it.
+
 ## 0.1.0 (2026-11-29)
 
 First release.

@@ -192,6 +192,123 @@ describe('commands', () => {
     expect(out).toContain('rgb(220 159 180)')
     expect(out.indexOf('撫子')).toBeLessThan(out.indexOf('Nadeshiko'))
   })
+
+  it('shows the English gloss next to the kanji', () => {
+    expect(run([
+      'find',
+      'cherry blossom',
+      '--limit',
+      '1',
+    ]).stdout).toContain('Sakura  桜 · Cherry blossom')
+  })
+
+  it('contrast --fix', () => {
+    const out = json([
+      'contrast',
+      '#8a8a8a',
+      'white',
+      '--fix',
+    ])
+    expect(out.fix).toMatchObject({
+      target: { metric: 'wcag', min: 4.5 },
+      adjust: 'fg',
+      result: { direction: 'darker', aa: true },
+    })
+    expect(out.fix.named).toHaveLength(3)
+    expect(run([
+      'contrast',
+      '#8a8a8a',
+      'white',
+      '--fix',
+    ]).stdout).toMatchSnapshot()
+    expect(json([
+      'contrast',
+      'black',
+      'white',
+      '--fix',
+      'aaa',
+    ]).fix.result.direction).toBe('none')
+    expect(json([
+      'contrast',
+      '#777',
+      '#888',
+      '--fix',
+      '21',
+    ]).fix.result).toBeNull()
+    const bad = run([
+      'contrast',
+      'black',
+      'white',
+      '--fix',
+      'xyz',
+    ])
+    expect(bad.code).toBe(1)
+    expect(bad.stderr).toMatch(/--fix must be/)
+  })
+
+  it('mix', () => {
+    expect(json(['mix', 'ruri', 'sakura']).colors).toHaveLength(1)
+    const g = json([
+      'mix',
+      'white',
+      'red',
+      '--steps',
+      '5',
+      '--space',
+      'oklch',
+    ])
+    expect(g.colors.map((c: { hex: string }) => c.hex)).toHaveLength(5)
+    expect(g.colors[4].hex).toBe('#FF0000')
+    expect(json([
+      'mix',
+      'black',
+      'white',
+      '--ratio',
+      '0%',
+    ]).colors[0].hex).toBe('#000000')
+    expect(run(['mix', 'white', 'red', '--steps', '4']).stdout).toMatchSnapshot()
+  })
+
+  it('cvd exits 1 when colors become hard to tell apart', () => {
+    const bad = run(['cvd', 'red', 'green'])
+    expect(bad.code).toBe(1)
+    expect(bad.stdout).toMatch(/hard to tell apart/)
+    const ok = run(['cvd', 'black', 'white,ruri'])
+    expect(ok.code).toBe(0)
+    expect(json(['cvd', 'ruri']).colors[0].simulated).toHaveProperty('deuteranopia')
+  })
+
+  it('from extracts dominant colors from PNG and JPEG', () => {
+    const p = json([
+      'from',
+      fixture('images/three.png'),
+      '-n',
+      '3',
+    ])
+    expect(p.colors.map((c: { hex: string, share: number }) => [c.hex, c.share])).toEqual([
+      ['#005CAF', 0.5],
+      ['#FEDFE1', 0.3],
+      ['#FFFFFF', 0.2],
+    ])
+    expect(p.colors[0].nearest.id).toBe('jp/ruri')
+    expect(run([
+      'from',
+      fixture('images/three.jpg'),
+      '-n',
+      '3',
+      '--snap',
+      '--to',
+      'tailwind',
+    ]).stdout).toBe(
+      '@theme {\n  --color-ruri: #005CAF;\n  --color-sakura: #FEDFE1;\n  --color-white: #FFFFFF;\n}\n',
+    )
+    const bad = run([
+      'from',
+      fixture('bad-collection.json'),
+    ])
+    expect(bad.code).toBe(1)
+    expect(bad.stderr).toMatch(/saiki reads PNG and JPEG/)
+  })
 })
 
 describe('errors', () => {

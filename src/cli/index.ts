@@ -1,12 +1,18 @@
+import type { ContrastOpts } from './commands/contrast'
+import type { FromOpts } from './commands/from'
+import type { MixOpts } from './commands/mix'
 import type { GlobalFlags } from './context'
 import process from 'node:process'
 import { cac } from 'cac'
 import { COLOR_FORMATS } from '../types'
 import { runContrast } from './commands/contrast'
+import { runCvd } from './commands/cvd'
 import { runExport } from './commands/export'
 import { runFind } from './commands/find'
+import { runFrom } from './commands/from'
 import { runInfo } from './commands/info'
 import { runCollections, runList } from './commands/list'
+import { runMix } from './commands/mix'
 import { runNear } from './commands/near'
 import { runPalette } from './commands/palette'
 import { runRandom } from './commands/random'
@@ -58,12 +64,38 @@ cli
 cli.command('find <...name>', 'Fuzzy name search (kanji, romaji, English, tags)').action((n: string[], o: Opts) => runFind(createContext(o), join(n)))
 cli.command('near <...color>', 'Nearest named colors (reverse lookup, ΔE2000)').action((c: string[], o: Opts) => runNear(createContext(o), join(c)))
 cli.command('info <...color>', 'Every format, contrast, tints and shades').action((c: string[], o: Opts) => runInfo(createContext(o), join(c)))
-cli.command('contrast <fg> <bg>', 'WCAG 2.x ratio + APCA Lc').action((f: string, b: string, o: Opts) => runContrast(createContext(o), f, b))
+cli
+  .command('contrast <fg> <bg>', 'WCAG 2.x ratio + APCA Lc')
+  .option('--fix [target]', 'Suggest the closest passing color: aa (default), aa-large, aaa, a ratio like 4.5, or lc60')
+  .option('--adjust <side>', 'Which color --fix changes: fg (default) or bg')
+  .example('saiki contrast "#8a8a8a" white --fix')
+  .example('saiki contrast white ruri --fix aaa --adjust bg')
+  .action((f: string, b: string, o: Opts) => runContrast(createContext(o), f, b, o as ContrastOpts))
 cli
   .command('palette <...color>', 'Color harmonies in OKLCH')
   .option('--scheme <scheme>', 'analogous|complementary|triadic|tetradic|split|mono', { default: 'analogous' })
   .option('--snap', 'Replace each color with its nearest named color')
   .action((c: string[], o: Opts) => runPalette(createContext(o), join(c), o as { scheme?: string, snap?: boolean }))
+cli
+  .command('from <image>', 'Dominant colors of a PNG or JPEG, with their nearest names')
+  .option('-n <count>', 'How many colors (default 5)')
+  .option('--snap', 'Replace each color with its nearest named color')
+  .option('--to <target>', 'Print as css|scss|tailwind|json instead')
+  .example('saiki from photo.jpg')
+  .example('saiki from photo.jpg -n 8 --snap --to tailwind')
+  .action((p: string, o: Opts) => runFrom(createContext(o), p, o as FromOpts))
+cli
+  .command('cvd <...colors>', 'Color-blindness simulation; flags pairs that become hard to tell apart')
+  .example('saiki cvd ruri sakura "#3a7bd5"')
+  .action((c: string[], o: Opts) => runCvd(createContext(o), c))
+cli
+  .command('mix <a> <b>', 'Mix two colors, or blend a gradient between them')
+  .option('--ratio <t>', 'How much of b: 0–1 or a percentage (default 0.5)')
+  .option('--steps <n>', 'A gradient of n colors from a to b instead')
+  .option('--space <space>', 'oklab (default) | oklch')
+  .example('saiki mix ruri sakura')
+  .example('saiki mix "#3a7bd5" white --steps 6 --space oklch')
+  .action((a: string, b: string, o: Opts) => runMix(createContext(o), a, b, o as MixOpts))
 cli.command('scale <...color>', 'Tailwind-style 50–950 scale in OKLCH').action((c: string[], o: Opts) => runScale(createContext(o), join(c)))
 cli
   .command('random', 'Random named colors')

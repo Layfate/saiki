@@ -72,7 +72,7 @@ describe('find', () => {
       limit: 100,
     })
     expect(r.length).toBeGreaterThan(5)
-    expect(r.every(c => c.tags?.includes('purple') || /purple/i.test(c.romanized ?? ''))).toBe(true)
+    expect(r.every(c => c.tags?.includes('purple') || /purple/i.test(`${c.romanized} ${c.en}`))).toBe(true)
   })
 
   it('returns everything in order for an empty query', () => {

@@ -1,9 +1,13 @@
 // Data-free core: every function that searches takes explicit `collections`.
 export * from '../types'
 export { apcaContrast, contrast, type ContrastResult, labelColor, luminance, wcagRatio } from './contrast'
+export { CVD_CONFUSION_THRESHOLD, CVD_DICHROMACIES, CVD_TYPES, type CvdConflict, cvdConflicts, type CvdType, simulateCvd } from './cvd'
 export { EXPORT_TARGETS, exportColors, type ExportEntry, type ExportTarget } from './export'
+export { type ExtractedColor, type ExtractOptions, extractPalette } from './extract'
+export { type ContrastFix, type ContrastTarget, fixContrast, meetsTarget, parseContrastTarget, passingNamed, type PassingNamedOptions } from './fix'
 export { format, formatAll } from './format'
 export { type ColorInfo, info } from './info'
+export { gradient, mix, MIX_SPACES, type MixSpace } from './mix'
 export { nearest, type NearestOptions } from './nearest'
 export { hueFamily, normalizeCollection, type NormalizeResult, type RawColor, slugify } from './normalize'
 export { palette, PALETTE_SCHEMES, type PaletteEntry, type PaletteOptions, type PaletteScheme } from './palette'

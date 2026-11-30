@@ -8,9 +8,13 @@ import { swatch } from '../term/swatch'
 /** Primary and secondary display names, honoring `--lang`. */
 export function displayNames(c: NamedColor, lang: 'en' | 'native'): [string, string] {
   if (c.romanized) {
+    // The English gloss rides along with the secondary name: `Sakura  桜 · Cherry blossom`.
+    const gloss = c.en && c.en !== c.romanized
+      ? ` · ${c.en}`
+      : ''
     return lang === 'native'
-      ? [c.name, c.romanized]
-      : [c.romanized, c.name]
+      ? [c.name, c.romanized + gloss]
+      : [c.romanized, c.name + gloss]
   }
   if (c.en && c.en !== c.name) {
     return lang === 'native'

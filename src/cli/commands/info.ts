@@ -6,7 +6,7 @@ import { bold, dim } from '../../term/ansi'
 import { swatch } from '../../term/swatch'
 import { table } from '../../term/table'
 import { maybeCopy, printJson, resolveColor } from '../context'
-import { badge, colorJson, nearestRow, primaryName } from '../render'
+import { badge, colorJson, displayNames, nearestRow } from '../render'
 
 export function infoData(ctx: Ctx, r: Resolved, k = 5) {
   const i = info(r.hex)
@@ -37,8 +37,13 @@ export function renderInfo(ctx: Ctx, r: Resolved, k = 5): string {
   const d = infoData(ctx, r, k)
   const { _info: i, _near: near } = d
   const L = ctx.level
-  const title = r.named
-    ? `${bold(L, primaryName(r.named, ctx.lang))}  ${dim(L, r.named.id)}`
+  const names = r.named && displayNames(r.named, ctx.lang)
+  const title = r.named && names
+    ? [
+        bold(L, names[0]),
+        names[1],
+        dim(L, r.named.id),
+      ].filter(Boolean).join('  ')
     : ''
   const sw = swatch(i.hex, L, 12)
   const lines = [
