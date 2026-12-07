@@ -64,3 +64,41 @@ jobs:
       - run: node bin/saiki.mjs sakura
       - run: node bin/saiki.mjs '#3a7bd5' --json > /dev/null
       - run: node --input-type=module -e "import { find } from './dist/index.mjs'; if (find('kobai')[0].name !== '紅梅') process.exit(1)"
+
+  # Completion scripts: syntax-check zsh, and drive fish and PowerShell 7 for real.
+  completions:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: sudo apt-get update && sudo apt-get install -y zsh fish
+      - name: zsh
+        run: |
+          node bin/saiki.mjs completion zsh > _saiki
+          zsh -n _saiki
+          zsh -c 'autoload -U compinit && compinit -u && eval "$(node bin/saiki.mjs completion zsh)" && [[ ${_comps[saiki]} == _saiki ]]'
+      - name: fish
+        run: |
+          node bin/saiki.mjs completion fish > saiki.fish
+          fish -n saiki.fish
+          out="$(fish -c 'source saiki.fish; complete -C "saiki export --to t"')"
+          echo "$out"
+          echo "$out" | grep -q '^tokens'
+          echo "$out" | grep -q '^tailwind'
+          fish -c 'source saiki.fish; complete -C "saiki pal"' | grep -q '^palette'
+      - name: pwsh
+        shell: pwsh
+        run: |
+          node bin/saiki.mjs completion pwsh | Out-String | Invoke-Expression
+          $r = TabExpansion2 -inputScript 'saiki export --to t' -cursorColumn 19
+          $got = ($r.CompletionMatches.CompletionText) -join ' '
+          Write-Output $got
+          if ($got -ne 'tailwind tokens') { exit 1 }
+          $r = TabExpansion2 -inputScript 'saiki contrast a b --f' -cursorColumn 22
+          if (($r.CompletionMatches.CompletionText) -notcontains '--fix') { exit 1 }

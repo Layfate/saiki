@@ -1,6 +1,7 @@
 import type { ExportTarget } from '../../core/export'
 import type { Ctx } from '../context'
 import { readFileSync } from 'node:fs'
+import { basename, extname } from 'node:path'
 import { EXPORT_TARGETS, exportColors } from '../../core/export'
 import { extractPalette } from '../../core/extract'
 import { format } from '../../core/format'
@@ -61,7 +62,10 @@ export async function runFrom(ctx: Ctx, path: string, opts: FromOpts = {}): Prom
         ? primaryName(e.near.color)
         : `color-${i + 1}`,
       value: e.value,
-    })), to).trimEnd())
+      hex: e.hex,
+    })), to, {
+      title: basename(path, extname(path)),
+    }).trimEnd())
   }
   else if (ctx.json) {
     printJson(ctx, 'from', {

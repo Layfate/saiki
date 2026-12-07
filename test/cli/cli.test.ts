@@ -178,6 +178,22 @@ describe('commands', () => {
     expect(Object.keys(scaled)[0]).toBe('ruri-50')
   })
 
+  it('export tokens and gpl', () => {
+    const tokens = JSON.parse(run(['export', 'sakura', '--to', 'tokens']).stdout)
+    expect(tokens.color.sakura.$value.hex).toBe('#fedfe1')
+    expect(run([
+      'export',
+      'sakura',
+      '--to',
+      'gpl',
+      '--format',
+      'oklch',
+    ]).stdout).toBe(
+      'GIMP Palette\nName: sakura\nColumns: 0\n#\n254 223 225\tSakura\n177 150 147\tSakuranezumi\n',
+    )
+    expect(run(['export', 'sakura', '--to', 'svg']).stderr).toContain('tokens, gpl')
+  })
+
   it('--format and --lang', () => {
     const out = run([
       'find',
@@ -391,5 +407,47 @@ describe('terminal color levels', () => {
       env: { NO_COLOR: '', FORCE_COLOR: '3' },
     })
     expect(r.stdout).not.toContain('\x1B[')
+  })
+})
+
+describe('completion', () => {
+  const shells = ['bash', 'zsh', 'fish', 'pwsh']
+
+  it.each(shells)('%s script lists every command and value hint', (shell) => {
+    const r = run(['completion', shell])
+    expect(r.code).toBe(0)
+    for (const word of [
+      'find',
+      'contrast',
+      'export',
+      'completion',
+      'collection',
+      'tokens',
+      'triadic',
+      'aa-large',
+      'oklch',
+    ])
+      expect(r.stdout).toContain(word)
+  })
+
+  it('accepts powershell as an alias and rejects unknown shells', () => {
+    expect(run(['completion', 'powershell']).stdout).toContain('Register-ArgumentCompleter')
+    const r = run(['completion', 'tcsh'])
+    expect(r.code).toBe(1)
+    expect(r.stderr).toContain('bash, zsh, fish, pwsh')
+  })
+
+  const hasBash = spawnSync('bash', ['--version']).status === 0
+  it.skipIf(!hasBash)('bash script completes commands, flags and values', () => {
+    const script = run(['completion', 'bash']).stdout
+    // The script goes through stdin: Windows mangles long multi-line arguments.
+    const probe = (...words: string[]) => spawnSync('bash', ['-s', '--', ...words], {
+      input: `${script}\nCOMP_WORDS=("$@"); COMP_CWORD=$(( \${#COMP_WORDS[@]} - 1 )); _saiki; echo "\${COMPREPLY[*]}"\n`,
+      encoding: 'utf8',
+    }).stdout.trim()
+    expect(probe('saiki', 'ex')).toBe('export')
+    expect(probe('saiki', 'export', '--to', 't')).toBe('tailwind tokens')
+    expect(probe('saiki', '--format', 'rgb', 'palette', '--sc')).toBe('--scheme')
+    expect(probe('saiki', 'completion', '')).toBe('bash zsh fish pwsh')
   })
 })

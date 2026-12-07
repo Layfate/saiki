@@ -174,4 +174,31 @@ describe('exportColors', () => {
       'c-500': '#111111',
     })
   })
+
+  it('w3c design tokens', () => {
+    const out = JSON.parse(exportColors([
+      { name: 'Sakura', value: 'rgb(254 223 225)', hex: '#FEDFE1' },
+      { name: 'Cherry blossom', value: 'oklch(0.7 0.1 200)' },
+    ], 'tokens'))
+    expect(out.color.sakura).toEqual({
+      $type: 'color',
+      $value: {
+        colorSpace: 'srgb',
+        components: [0.9961, 0.8745, 0.8824],
+        hex: '#fedfe1',
+      },
+    })
+    expect(out.color['cherry-blossom'].$description).toBe('Cherry blossom')
+    expect(out.color['cherry-blossom'].$value.hex).toMatch(/^#[0-9a-f]{6}$/)
+  })
+
+  it('gimp palette', () => {
+    expect(exportColors(entries.slice(0, 2), 'gpl', { title: 'Mine' })).toBe(
+      'GIMP Palette\nName: Mine\nColumns: 0\n#\n254 223 225\tSakura\n  0  92 175\tRuri-iro\n',
+    )
+    expect(exportColors(entries.slice(0, 1), 'gpl')).toContain('Name: saiki\n')
+    expect(() => exportColors([
+      { name: 'x', value: 'nope' },
+    ], 'gpl')).toThrow(/not a valid color/)
+  })
 })

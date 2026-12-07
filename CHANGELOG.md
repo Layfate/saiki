@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0 (2026-12-07)
+
+- **Shell completions.** `saiki completion bash|zsh|fish|pwsh` prints a script that completes commands, flags and flag values (`--to`, `--scheme`, `--format`, `--fix`, `--collection`…) and image paths for `saiki from`. The scripts are generated from the CLI's own command list, so they never drift.
+- **Two new export targets** for `export` and `from --to`: `tokens` writes W3C design tokens (DTCG 2025.10, sRGB components plus hex, under a `color` group), and `gpl` writes a GIMP palette that GIMP, Inkscape, Krita and Aseprite can load.
+- Library: `exportColors()` takes the new targets and an optional `{ title }` for the palette name; `ExportEntry` gains an optional `hex`.
+- Install from the GitHub release tarball; saiki isn't on the npm registry yet.
+
 ## 0.2.0 (2026-11-30)
 
 - **English names for all 250 Japanese colors.** `saiki cherry blossom` finds 桜, and listings show `Sakura  桜 · Cherry blossom`. Exact English names still rank English-named collections first (`violet` → CSS).

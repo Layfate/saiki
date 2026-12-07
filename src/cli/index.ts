@@ -4,6 +4,9 @@ import type { MixOpts } from './commands/mix'
 import type { GlobalFlags } from './context'
 import process from 'node:process'
 import { cac } from 'cac'
+import { EXPORT_TARGETS } from '../core/export'
+import { MIX_SPACES } from '../core/mix'
+import { PALETTE_SCHEMES } from '../core/palette'
 import { COLOR_FORMATS } from '../types'
 import { runContrast } from './commands/contrast'
 import { runCvd } from './commands/cvd'
@@ -80,7 +83,7 @@ cli
   .command('from <image>', 'Dominant colors of a PNG or JPEG, with their nearest names')
   .option('-n <count>', 'How many colors (default 5)')
   .option('--snap', 'Replace each color with its nearest named color')
-  .option('--to <target>', 'Print as css|scss|tailwind|json instead')
+  .option('--to <target>', `Print as ${EXPORT_TARGETS.join('|')} instead`)
   .example('saiki from photo.jpg')
   .example('saiki from photo.jpg -n 8 --snap --to tailwind')
   .action((p: string, o: Opts) => runFrom(createContext(o), p, o as FromOpts))
@@ -108,13 +111,43 @@ cli.command('pick', 'Interactive picker: filter as you type, Enter copies').acti
   return runPick(createContext(o))
 })
 cli
-  .command('export <...query>', 'Export matches (or a color\'s scale) as css|scss|tailwind|json')
-  .option('--to <target>', 'css|scss|tailwind|json', { default: 'css' })
+  .command('export <...query>', 'Export matches (or a color\'s scale) as CSS, SCSS, Tailwind, JSON, design tokens or a GIMP palette')
+  .option('--to <target>', EXPORT_TARGETS.join('|'), { default: 'css' })
+  .example('saiki export ruri --scale --to tokens > tokens.json')
+  .example('saiki export sakura --limit 20 --to gpl > sakura.gpl')
   .option('--scale', 'Export the 50–950 scale of the top match')
   .option('--name <name>', 'Variable name for a scale export')
   .example('saiki export sakura --to tailwind')
   .example('saiki export "#3a7bd5" --to css --name brand')
   .action((q: string[], o: Opts) => runExport(createContext(o), join(q), o as { to?: string, scale?: boolean, name?: string }))
+
+cli
+  .command('completion <shell>', 'Print a shell completion script: bash|zsh|fish|pwsh')
+  .example('eval "$(saiki completion bash)"')
+  .example('saiki completion fish > ~/.config/fish/completions/saiki.fish')
+  .example('saiki completion pwsh | Out-String | Invoke-Expression')
+  .action(async (shell: string) => {
+    const { buildSpec, completionScript, SHELLS } = await import('./completion')
+    const sh = shell === 'powershell'
+      ? 'pwsh'
+      : shell
+    if (!(SHELLS as readonly string[]).includes(sh))
+      throw new CliError(`Unknown shell "${shell}": use ${SHELLS.join(', ')}`)
+    const spec = buildSpec(cli, {
+      values: {
+        '--collection': ['jp', 'css', 'xkcd'],
+        '--format': COLOR_FORMATS,
+        '--lang': ['en', 'native'],
+        '--to': EXPORT_TARGETS,
+        '--scheme': PALETTE_SCHEMES,
+        '--fix': ['aa', 'aa-large', 'aaa'],
+        '--adjust': ['fg', 'bg'],
+        '--space': MIX_SPACES,
+      },
+      positional: { from: 'files', completion: SHELLS },
+    })
+    process.stdout.write(completionScript(sh as (typeof SHELLS)[number], spec))
+  })
 
 cli.help()
 cli.version(__VERSION__)

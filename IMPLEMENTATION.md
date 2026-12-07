@@ -244,7 +244,7 @@ saiki/
 
 ## 9. Milestones
 
-> **Status:** M0–M5 all shipped together as 0.1.0 (2026-11-29), so the version numbers below are historical. 0.2.0 is described under [0.2.0](#020-english-names-accessibility-images) at the end of this section.
+> **Status:** M0–M5 all shipped together as 0.1.0 (2026-11-29), so the version numbers below are historical. 0.2.0 and 0.3.0 are described at the end of this section.
 
 ### M0: Scaffold (½ day)
 - `git init`, pnpm, TS, tsdown, vitest, eslint, CI on a matrix of {windows, macos, ubuntu} × Node {20, 22}.
@@ -295,11 +295,17 @@ saiki/
 - `from <image>`: PNG decoded with `node:zlib` (all color types and bit depths, Adam7, tRNS), JPEG with bundled jpeg-js in a lazy chunk. 15-bit histogram, then weighted k-means in OKLab with deterministic farthest-point seeding.
 - **Done when:** `pnpm check` passes; the PNG decoder matches Pillow byte for byte on the fixtures; cold start is unchanged.
 
+### 0.3.0: Completions and design-tool exports
+- `saiki completion bash|zsh|fish|pwsh`: `src/cli/completion.ts` reads commands and flags from the cac instance, so the scripts follow the CLI; value hints (`--to`, `--scheme`…) are passed in from `src/cli/index.ts`. Loaded lazily, so cold start is unchanged.
+- `export --to tokens` (DTCG 2025.10 color objects) and `--to gpl` (GIMP palette); both read `ExportEntry.hex`, falling back to parsing `value`.
+- Windows PowerShell 5.1 never calls native completers for a bare `-` or `--`, so flags complete from the first letter there.
+- **Done when:** `pnpm check` passes; the bash and pwsh scripts complete in tests; CI syntax-checks zsh and drives fish and PowerShell 7.
+
 ### Later (optional)
 - **Web companion:** static site (Vite) that reuses `src/core`, with shareable URLs like `saiki.app/#3a7bd5`.
 - ~~Image palette extraction~~: shipped in 0.2.0 as `saiki from`.
 - Alpha channel support (parse, format, contrast over a background, export).
-- Shell completions (`saiki completion bash|zsh|fish|pwsh`) and more export targets (W3C design tokens, GIMP `.gpl`).
+- ~~Shell completions and more export targets (W3C design tokens, GIMP `.gpl`)~~: shipped in 0.3.0.
 - More collections (RAL-free/open sets, Wikipedia color lists, a Filipino *kulay* set if a good source turns up).
 - Editor extensions (VS Code hover: nearest named color for any hex in the code).
 

@@ -35,6 +35,7 @@
 
 - [Features](#features)
 - [Installation](#installation)
+  - [Shell completions](#shell-completions)
 - [Quick start](#quick-start)
 - [Usage](#usage)
   - [Commands](#commands)
@@ -60,7 +61,8 @@
 - **Color-blind checks.** Simulate protanopia, deuteranopia, tritanopia and achromatopsia, and flag palette pairs that become hard to tell apart.
 - **Palettes from photos.** `saiki from photo.jpg` pulls out the dominant colors of a PNG or JPEG and names them.
 - **Palettes and scales in OKLCH.** Six harmony schemes, optionally snapped to real named colors, Tailwind-style 50–950 scales, and mixes and gradients in OKLab or OKLCH.
-- **Export.** CSS variables, SCSS, a Tailwind v4 `@theme` block, or JSON.
+- **Export.** CSS variables, SCSS, a Tailwind v4 `@theme` block, JSON, W3C design tokens, or a GIMP palette for GIMP, Inkscape, Krita and Aseprite.
+- **Shell completions** for bash, zsh, fish and PowerShell.
 - **Interactive picker.** Filter as you type, preview, and press Enter to copy.
 - **Scriptable.** `--json` on every command (versioned with `"schema": 1`) and line-by-line stdin.
 - **Works in any terminal.** Truecolor, 256-color, 16-color or plain output, with fallback colors picked by perceptual distance. `NO_COLOR` and `FORCE_COLOR` are respected.
@@ -68,21 +70,32 @@
 
 ## Installation
 
+saiki is installed from its [GitHub release](https://github.com/Layfate/saiki/releases/latest), which has the package tarball attached. It isn't on the npm registry yet.
+
 ```sh
-npm install -g saiki
+npm install -g https://github.com/Layfate/saiki/releases/download/v0.3.0/saiki-0.3.0.tgz
 ```
 
 Or run it without installing:
 
 ```sh
-npx saiki sakura
+npx --package https://github.com/Layfate/saiki/releases/download/v0.3.0/saiki-0.3.0.tgz saiki sakura
 ```
 
-Requires **Node.js 20.19 or newer**. Each [GitHub release](https://github.com/Layfate/saiki/releases/latest) also has the package tarball attached:
+Requires **Node.js 20.19 or newer**.
 
-```sh
-npm install -g https://github.com/Layfate/saiki/releases/download/v0.2.0/saiki-0.2.0.tgz
-```
+### Shell completions
+
+Tab-complete commands, flags and their values (`--to`, `--scheme`, `--format`…):
+
+| Shell | Add this |
+|---|---|
+| bash | `eval "$(saiki completion bash)"` in `~/.bashrc` |
+| zsh | `eval "$(saiki completion zsh)"` in `~/.zshrc`, after `compinit` |
+| fish | `saiki completion fish > ~/.config/fish/completions/saiki.fish` |
+| PowerShell | `saiki completion pwsh \| Out-String \| Invoke-Expression` in your `$PROFILE` |
+
+Windows PowerShell 5.1 completes flags once you've typed their first letter (`--f`); PowerShell 7 also completes a bare `--`.
 
 ## Quick start
 
@@ -123,7 +136,8 @@ saiki                         # interactive picker
 | `saiki list` | Every color in the selected collections. |
 | `saiki collections` | Built-in and custom collections. |
 | `saiki pick` | The [interactive picker](#interactive-picker). |
-| `saiki export <query\|color>` | `--to css`, `scss`, `tailwind` or `json`. Exports a name's matches, or a color's 50–950 scale (`--scale` for the top match's scale, `--name` to name it). |
+| `saiki export <query\|color>` | `--to css`, `scss`, `tailwind`, `json`, `tokens` (W3C design tokens) or `gpl` (GIMP palette). Exports a name's matches, or a color's 50–950 scale (`--scale` for the top match's scale, `--name` to name it). |
+| `saiki completion <shell>` | Prints a completion script for `bash`, `zsh`, `fish` or `pwsh`. See [Shell completions](#shell-completions). |
 
 Anywhere a color is expected you can also pass a name: `saiki scale ruri`, `saiki contrast white kurenai`.
 
@@ -187,6 +201,20 @@ $ saiki export "#3a7bd5" --to css --name brand
 }
 ```
 
+`--to tokens` writes [W3C design tokens](https://www.designtokens.org/) (the 2025.10 format, with sRGB components and hex), and `--to gpl` writes a palette file that GIMP, Inkscape, Krita and Aseprite can load:
+
+```console
+$ saiki export ruri --scale --to tokens > tokens.json
+$ saiki from photo.jpg -n 8 --to gpl > photo.gpl
+$ saiki export sakura --to gpl
+GIMP Palette
+Name: sakura
+Columns: 0
+#
+254 223 225	Sakura
+177 150 147	Sakuranezumi
+```
+
 ### Scripting
 
 Every command accepts `--json`. Payloads carry `"schema": 1`, so scripts can rely on their shape:
@@ -224,7 +252,7 @@ The terminal is always restored, including on <kbd>Ctrl</kbd>+<kbd>C</kbd> and r
 ## Library
 
 ```sh
-npm install saiki
+npm install https://github.com/Layfate/saiki/releases/download/v0.3.0/saiki-0.3.0.tgz
 ```
 
 ```ts
@@ -243,6 +271,7 @@ mix('#005caf', '#fedfe1', 0.5) // '#8C9FCB'; gradient(a, b, steps) for a ramp
 simulateCvd('#ff0000', 'deuteranopia') // '#A39000'
 cvdConflicts(['red', 'green']) // [{ a: 0, b: 1, type: 'protanopia', deltaE: 7.55, … }]
 extractPalette(rgbaPixels, { count: 5 }) // [{ hex, share }], from canvas ImageData or any decoder
+exportColors([{ name: 'brand', value: '#3a7bd5' }], 'tokens') // also 'css', 'scss', 'tailwind', 'json', 'gpl'
 ```
 
 The `saiki` entry searches every bundled collection by default. To bundle only the data you need, import the data-free core and individual collections:

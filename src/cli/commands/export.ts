@@ -16,7 +16,7 @@ export async function runExport(ctx: Ctx, query: string, opts: { to?: string, sc
   if (!EXPORT_TARGETS.includes(to))
     throw new CliError(`--to must be one of ${EXPORT_TARGETS.join(', ')} (got "${opts.to}")`)
   if (!query.trim())
-    throw new CliError('Usage: saiki export <name|color> --to css|scss|tailwind|json')
+    throw new CliError(`Usage: saiki export <name|color> --to ${EXPORT_TARGETS.join('|')}`)
 
   let entries: ExportEntry[]
   if (isColorLiteral(query) || opts.scale) {
@@ -33,6 +33,7 @@ export async function runExport(ctx: Ctx, query: string, opts: { to?: string, sc
     entries = SCALE_STEPS.map(k => ({
       name: `${base}-${k}`,
       value: format(s[k], ctx.format),
+      hex: s[k],
     }))
   }
   else {
@@ -42,10 +43,11 @@ export async function runExport(ctx: Ctx, query: string, opts: { to?: string, sc
     entries = results.map(c => ({
       name: primaryName(c),
       value: format(c.hex, ctx.format),
+      hex: c.hex,
     }))
   }
 
-  const text = exportColors(entries, to)
+  const text = exportColors(entries, to, { title: query })
   if (ctx.json && to !== 'json')
     printJson(ctx, 'export', { to, text })
   else process.stdout.write(text)
