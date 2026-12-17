@@ -54,7 +54,8 @@
 ## Features
 
 - **1,347 named colors** in three collections: Japanese traditional colors (日本の伝統色), CSS Color 4 and the xkcd color survey. You can add your own as JSON.
-- **Fuzzy search in any script.** Type kanji (`桜`), romaji or English (`cherry blossom`): every Japanese color has an English name. Accents and romaji long vowels are folded, so `kobai`, `kōbai`, `kohbai` and `koubai` all find 紅梅.
+- **Fuzzy search in any script.** Type kanji (`桜`), kana (`さくら`, `サクラ`), romaji or English (`cherry blossom`): every Japanese color has an English name. Accents and romaji spellings are folded, so `kobai`, `kōbai`, `kohbai` and `koubai` all find 紅梅.
+- **Forgives typos.** `sakurra` asks whether you meant Sakura. A guess is only ever a suggestion: commands never use one as a color.
 - **Reverse lookup.** Give it any color and get the nearest named colors, ranked by CIEDE2000 (ΔE2000).
 - **Every format.** Reads and writes hex, `rgb()`, `hsl()`, `hwb()`, `lab()`, `oklch()` and an approximate `cmyk()`. It also reads `lch()`, `oklab()` and `color()`. Colors are treated as opaque: transparency is ignored, with a warning.
 - **Contrast you can trust.** WCAG 2.x ratios with AA/AAA checks, and APCA Lc alongside. `--fix` finds the closest color that passes, keeping the hue.
@@ -102,6 +103,7 @@ Windows PowerShell 5.1 completes flags once you've typed their first letter (`--
 ```sh
 saiki sakura                  # search by name
 saiki 瑠璃                    # ...or by kanji
+saiki るり                    # ...or by kana
 saiki "#3a7bd5"               # a color: every format, contrast, nearest names
 saiki contrast white "#3a7bd5"
 saiki contrast "#8a8a8a" white --fix   # closest color that passes AA
@@ -123,7 +125,7 @@ saiki                         # interactive picker
 | Command | Description |
 |---|---|
 | `saiki <query>` | Smart default: color details for a color, fuzzy search for anything else. Opens the picker with no arguments, or reads stdin when it's piped. |
-| `saiki find <name>` | Fuzzy search over kanji, romaji, English names and hue tags. |
+| `saiki find <name>` | Fuzzy search over kanji, kana, romaji, English names and hue tags. If nothing matches, it suggests close names and exits 1 (`suggestions` in `--json`). |
 | `saiki near <color>` | Nearest named colors, ranked by ΔE2000. |
 | `saiki info <color>` | All formats, WCAG and APCA contrast on white and black, tints and shades. |
 | `saiki contrast <fg> <bg>` | WCAG ratio with AA / AA-large / AAA checks, plus APCA Lc and a usage hint. `--fix [aa\|aa-large\|aaa\|4.5\|lc60]` suggests the closest passing color (same hue, new lightness) and the closest named colors that pass; `--adjust bg` changes the background instead. |
@@ -256,9 +258,10 @@ npm install https://github.com/Layfate/saiki/releases/download/v0.3.1/saiki-0.3.
 ```
 
 ```ts
-import { contrast, find, format, info, nearest, palette, parse, scale } from 'saiki'
+import { contrast, find, format, info, nearest, palette, parse, scale, suggest } from 'saiki'
 
 find('sakura', { limit: 5 }) // ScoredColor[]
+suggest('sakurra') // NamedColor[]: "did you mean" guesses when find() returns nothing
 nearest('#3a7bd5', { k: 5 }) // { color, deltaE }[]
 contrast('#fff', '#3a7bd5') // { wcag: 4.22, apca: -74.3, aa: false, aaLarge: true, … }
 palette('#3a7bd5', 'triadic', { snap: true }) // { hex, named?, deltaE? }[]

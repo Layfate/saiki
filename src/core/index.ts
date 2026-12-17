@@ -13,4 +13,4 @@ export { hueFamily, normalizeCollection, type NormalizeResult, type RawColor, sl
 export { palette, PALETTE_SCHEMES, type PaletteEntry, type PaletteOptions, type PaletteScheme } from './palette'
 export { isColorLiteral, parse, type ParseOptions } from './parse'
 export { scale, SCALE_STEPS, scaleAnchor, type ScaleStep } from './scale'
-export { find, type FindOptions, normalize as normalizeQuery } from './search'
+export { find, type FindOptions, normalize as normalizeQuery, suggest, type SuggestOptions } from './search'

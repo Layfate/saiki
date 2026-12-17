@@ -68,7 +68,10 @@ export function render(s: PickState, screen: Screen): string {
   const scope = s.collection < 0
     ? 'all'
     : activeCollections(s)[0]!.id
-  const status = dim(L, `${s.results.length} · ${scope} · ${s.format}`)
+  const count = s.guessed
+    ? 'no match, did you mean'
+    : s.results.length
+  const status = dim(L, `${count} · ${scope} · ${s.format}`)
   const prompt = `${bold(L, ' saiki ›')} ${s.query}${L ? '\x1B[7m \x1B[27m' : '_'}`
   const head = width(prompt) + width(status) + 2 <= cols
     ? prompt + ' '.repeat(cols - width(prompt) - width(status) - 1) + status

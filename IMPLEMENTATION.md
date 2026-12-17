@@ -187,6 +187,9 @@ Every function is pure and synchronous, with no I/O. All I/O lives in the CLI la
 - **Normalization:** NFKD, strip diacritics, lowercase, unify romaji long vowels (`oh`/`ou`/`ō` → `o`), so `kohbai`, `kōbai` and `koubai` all match.
 - **Scoring tiers:** exact (1000) > prefix (500) > word-boundary (300) > subsequence with a penalty per gap (≤200), then a small bonus for the `name`/`romanized` keys. Ties break by collection order, then by name.
 - CJK input matches against `name` directly by substring.
+- Kana input is also converted to romaji (`src/core/kana.ts`) and matched against each color's reading, starting on a syllable. It never searches English names.
+- `normalize` folds `sy`/`cy`/`jy` (Gunjyo, Cyohsyun) into Hepburn, because the iroiro data mixes romanization styles.
+- `suggest()` is separate from `find()`: edit distance with neighbor swaps, allowing 1 typo in 3–5 letters, 2 in 6–9 and 3 from 10. `find()` stays strict because commands use its top hit as a color, and a wrong guess there would be silent.
 
 ### 7.2 Nearest color: `src/core/nearest.ts`
 - With about 1,850 colors, brute force is fine: scan the OKLab Euclidean distance (precomputed) to get the top `128 + 8k` candidates. (Before 0.3.1 this was `k×4`, which was too few: ~7.5% of `k = 1` results were wrong.)

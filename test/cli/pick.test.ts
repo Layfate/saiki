@@ -57,6 +57,27 @@ describe('picker state', () => {
     expect(s.scroll).toBe(s.sel - 9)
   })
 
+  it('finds kana, and offers guesses for a typo', () => {
+    const s = initState(builtinCollections, 'hex')
+    const type = (text: string) => {
+      update(s, { type: 'ctrl-u' }, 10)
+      for (const k of parseKeys(text))
+        update(s, k, 10)
+      return stripAnsi(render(s, {
+        rows: 20,
+        cols: 120,
+        level: 3,
+        lang: 'en',
+      }))
+    }
+    expect(type('さくら')).not.toContain('did you mean')
+    expect(s.results[0]?.id).toBe('jp/sakura')
+    expect(type('sakurra')).toContain('no match, did you mean')
+    expect(s.results[0]?.id).toBe('jp/sakura')
+    expect(type('zzzzqqq')).toContain('no matches')
+    expect(s.results).toEqual([])
+  })
+
   it('cycles format and collection', () => {
     const s = initState(builtinCollections, 'hex')
     update(s, { type: 'tab' }, 10)
