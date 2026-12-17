@@ -31,16 +31,16 @@ export interface ExportOptions {
 
 /** Make names unique and CSS-identifier safe. */
 function names(entries: ExportEntry[]): string[] {
-  const seen = new Map<string, number>()
+  const used = new Set<string>()
   return entries.map((e) => {
     let base = slugify(e.name) || 'color'
     if (/^\d/.test(base))
       base = `c-${base}`
-    const n = (seen.get(base) ?? 0) + 1
-    seen.set(base, n)
-    return n === 1
-      ? base
-      : `${base}-${n}`
+    let id = base
+    for (let n = 2; used.has(id); n++)
+      id = `${base}-${n}`
+    used.add(id)
+    return id
   })
 }
 

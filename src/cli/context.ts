@@ -1,7 +1,7 @@
 import type { ColorLevel } from '../term/detect'
 import type { Collection, ColorFormat, NamedColor } from '../types'
 import process from 'node:process'
-import { parse } from '../core/parse'
+import { parse, parseAlpha } from '../core/parse'
 import { find } from '../core/search'
 import { builtinCollections } from '../data'
 import { detectColorLevel } from '../term/detect'
@@ -94,19 +94,30 @@ export interface Resolved {
   input: string
 }
 
+/** saiki works on opaque colors, so say so instead of silently dropping alpha. */
+function warnAlpha(ctx: Ctx, input: string, hex: string): void {
+  const alpha = parseAlpha(input)
+  if (alpha < 1)
+    ctx.err(`saiki: warning: "${input}" is ${Math.round(alpha * 100)}% opaque; transparency is ignored, using ${hex}`)
+}
+
 /** Accept a color literal, or fall back to the best name match. */
 export function resolveColor(ctx: Ctx, input: string): Resolved {
   const s = input.trim()
   const hex = parse(s, { bareHex: 'digits' })
-  if (hex)
+  if (hex) {
+    warnAlpha(ctx, s, hex)
     return { hex, input: s }
+  }
   const [top] = find(s, { collections: ctx.collections, limit: 1 })
   if (top)
     return { hex: top.hex, named: top, input: s }
   // Letter-only bare hex (`facade`) and CSS names outside the selected collections.
   const late = parse(s, { cssNames: true })
-  if (late)
+  if (late) {
+    warnAlpha(ctx, s, late)
     return { hex: late, input: s }
+  }
   throw new CliError(`"${s}" is not a color, and no color name matches it`)
 }
 

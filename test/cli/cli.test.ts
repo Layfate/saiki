@@ -1,4 +1,5 @@
-import { spawnSync } from 'node:child_process'
+import { spawn, spawnSync } from 'node:child_process'
+import { once } from 'node:events'
 import { existsSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { beforeAll, describe, expect, it } from 'vitest'
@@ -324,6 +325,59 @@ describe('commands', () => {
     ])
     expect(bad.code).toBe(1)
     expect(bad.stderr).toMatch(/saiki reads PNG and JPEG/)
+  })
+})
+
+describe('output and input edge cases', () => {
+  it('from --to honors --json', () => {
+    const image = fixture('images/three.png')
+    const out = json(['from', image, '--to', 'css'])
+    expect(out).toMatchObject({
+      schema: 1,
+      command: 'from',
+      input: image,
+      to: 'css',
+    })
+    expect(out.text).toBe(run(['from', image, '--to', 'css']).stdout)
+    // The json target is already machine-readable, as in `export`.
+    expect(json(['from', image, '--to', 'json'])).toMatchObject({ ruri: '#005CAF' })
+  })
+
+  it('warns on stderr when transparency is ignored', () => {
+    const r = run([
+      'contrast',
+      '#00000080',
+      'white',
+      '--json',
+    ])
+    expect(r.code).toBe(0)
+    expect(JSON.parse(r.stdout).fg).toBe('#000000')
+    expect(r.stderr).toMatch(/"#00000080" is 50% opaque.*using #000000/)
+    expect(run(['near', 'rgb(255 0 0 / 0.25)']).stderr).toMatch(/25% opaque/)
+    for (const opaque of [
+      '#000000ff',
+      'rgb(0 0 0 / 1)',
+      '#000',
+      'ruri',
+    ])
+      expect(run(['near', opaque]).stderr, opaque).toBe('')
+  })
+
+  it('exits quietly when the reader closes the pipe', async () => {
+    const child = spawn(process.execPath, [bin, 'list'], {
+      env: {
+        ...process.env,
+        NO_COLOR: '1',
+        SAIKI_CONFIG_DIR: fixture('empty-config'),
+      },
+      stdio: ['ignore', 'pipe', 'pipe'],
+    })
+    child.stdout.destroy()
+    let stderr = ''
+    child.stderr.setEncoding('utf8').on('data', d => stderr += d)
+    const [code] = await once(child, 'close')
+    expect(stderr).toBe('')
+    expect(code).toBe(0)
   })
 })
 

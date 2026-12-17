@@ -56,7 +56,7 @@
 - **1,347 named colors** in three collections: Japanese traditional colors (日本の伝統色), CSS Color 4 and the xkcd color survey. You can add your own as JSON.
 - **Fuzzy search in any script.** Type kanji (`桜`), romaji or English (`cherry blossom`): every Japanese color has an English name. Accents and romaji long vowels are folded, so `kobai`, `kōbai`, `kohbai` and `koubai` all find 紅梅.
 - **Reverse lookup.** Give it any color and get the nearest named colors, ranked by CIEDE2000 (ΔE2000).
-- **Every format.** Reads and writes hex, `rgb()`, `hsl()`, `hwb()`, `lab()`, `oklch()` and an approximate `cmyk()`. It also reads `lch()`, `oklab()` and `color()`.
+- **Every format.** Reads and writes hex, `rgb()`, `hsl()`, `hwb()`, `lab()`, `oklch()` and an approximate `cmyk()`. It also reads `lch()`, `oklab()` and `color()`. Colors are treated as opaque: transparency is ignored, with a warning.
 - **Contrast you can trust.** WCAG 2.x ratios with AA/AAA checks, and APCA Lc alongside. `--fix` finds the closest color that passes, keeping the hue.
 - **Color-blind checks.** Simulate protanopia, deuteranopia, tritanopia and achromatopsia, and flag palette pairs that become hard to tell apart.
 - **Palettes from photos.** `saiki from photo.jpg` pulls out the dominant colors of a PNG or JPEG and names them.
@@ -66,20 +66,20 @@
 - **Interactive picker.** Filter as you type, preview, and press Enter to copy.
 - **Scriptable.** `--json` on every command (versioned with `"schema": 1`) and line-by-line stdin.
 - **Works in any terminal.** Truecolor, 256-color, 16-color or plain output, with fallback colors picked by perceptual distance. `NO_COLOR` and `FORCE_COLOR` are respected.
-- **Fast.** Cold start under 100 ms, and about 0.1 ms per nearest-color query. The only runtime dependency is [cac](https://github.com/cacjs/cac).
+- **Fast.** Cold start under 100 ms, and about 0.15 ms per nearest-color query. The only runtime dependency is [cac](https://github.com/cacjs/cac).
 
 ## Installation
 
 saiki is installed from its [GitHub release](https://github.com/Layfate/saiki/releases/latest), which has the package tarball attached. It isn't on the npm registry yet.
 
 ```sh
-npm install -g https://github.com/Layfate/saiki/releases/download/v0.3.0/saiki-0.3.0.tgz
+npm install -g https://github.com/Layfate/saiki/releases/download/v0.3.1/saiki-0.3.1.tgz
 ```
 
 Or run it without installing:
 
 ```sh
-npx --package https://github.com/Layfate/saiki/releases/download/v0.3.0/saiki-0.3.0.tgz saiki sakura
+npx --package https://github.com/Layfate/saiki/releases/download/v0.3.1/saiki-0.3.1.tgz saiki sakura
 ```
 
 Requires **Node.js 20.19 or newer**.
@@ -252,7 +252,7 @@ The terminal is always restored, including on <kbd>Ctrl</kbd>+<kbd>C</kbd> and r
 ## Library
 
 ```sh
-npm install https://github.com/Layfate/saiki/releases/download/v0.3.0/saiki-0.3.0.tgz
+npm install https://github.com/Layfate/saiki/releases/download/v0.3.1/saiki-0.3.1.tgz
 ```
 
 ```ts
