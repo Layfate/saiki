@@ -189,7 +189,7 @@ Every function is pure and synchronous, with no I/O. All I/O lives in the CLI la
 - CJK input matches against `name` directly by substring.
 
 ### 7.2 Nearest color: `src/core/nearest.ts`
-- With about 1,850 colors, brute force is fine: scan the OKLab Euclidean distance (precomputed) to get the top `k×4` candidates.
+- With about 1,850 colors, brute force is fine: scan the OKLab Euclidean distance (precomputed) to get the top `128 + 8k` candidates. (Before 0.3.1 this was `k×4`, which was too few: ~7.5% of `k = 1` results were wrong.)
 - Re-rank those candidates with **ΔE2000** (`culori.differenceCiede2000`).
 - Target under 2 ms per query; no spatial index needed.
 

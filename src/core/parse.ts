@@ -70,6 +70,16 @@ export function parse(input: string, options: ParseOptions = {}): string | null 
   return null
 }
 
+/** Opacity (0–1) of a color string that `parse()` accepts. `1` when it has no alpha. */
+export function parseAlpha(input: string): number {
+  const s = input.trim().toLowerCase()
+  const hex = HEX_RE.exec(s)
+  const alpha = culoriParse(hex
+    ? `#${hex[1]}`
+    : s)?.alpha ?? 1
+  return Math.min(1, Math.max(0, alpha))
+}
+
 /**
  * Normalize any accepted color string (`#fff`, `rgb(...)`, `oklch(...)`, CSS names)
  * to `#RRGGBB`. Throws a `TypeError` for anything else.

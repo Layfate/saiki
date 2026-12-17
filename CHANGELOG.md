@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.1 (2026-12-17)
+
+- **Nearest-color matches are now accurate.** The search compared too few candidates by ΔE2000, so asking for a single match returned the wrong color about 7.5% of the time (`#28151e` gave Sumi, ΔE 12.37, instead of very dark brown, ΔE 6.71). This also affected `--snap`, the names shown by `from` and `palette`, and default export names, so some of those results change.
+- Transparent colors such as `#00000080` now print a warning that transparency is ignored. Before, `contrast` reported the opaque color's ratio without saying so.
+- `saiki list | head` no longer crashes with an `EPIPE` error.
+- Exported names never repeat: colors named `a`, `a` and `a-2` used to produce two `a-2` variables.
+- `saiki from <image> --to css --json` now honors `--json`, like `export` does.
+
 ## 0.3.0 (2026-12-07)
 
 - **Shell completions.** `saiki completion bash|zsh|fish|pwsh` prints a script that completes commands, flags and flag values (`--to`, `--scheme`, `--format`, `--fix`, `--collection`…) and image paths for `saiki from`. The scripts are generated from the CLI's own command list, so they never drift.

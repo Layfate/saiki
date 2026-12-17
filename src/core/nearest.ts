@@ -9,8 +9,8 @@ export interface NearestOptions {
 }
 
 /**
- * Nearest named colors to `hex`: a brute-force OKLab scan picks `k×4`
- * candidates, which are then re-ranked by CIEDE2000.
+ * Nearest named colors to `hex`: a brute-force OKLab scan picks the
+ * closest candidates, which are then re-ranked by CIEDE2000.
  */
 export function nearest(color: string, options: NearestOptions): NearestMatch[] {
   const { collections, k = 5 } = options
@@ -18,7 +18,10 @@ export function nearest(color: string, options: NearestOptions): NearestMatch[] 
   if (k <= 0)
     return []
   const [l, a, b] = hexToOklab(hex)
-  const pool = k * 4
+  // OKLab and ΔE2000 disagree most on dark and very saturated colors, so even
+  // k = 1 needs a wide pool. In random tests this size matched a full ΔE2000 scan
+  // for k ≤ 10, and all but ~0.1% of the time at k = 20.
+  const pool = 128 + k * 8
   // Keep a small sorted candidate list instead of sorting all ~1,350 colors.
   const cand: { color: NamedColor, d: number }[] = []
   for (const c of collections) {

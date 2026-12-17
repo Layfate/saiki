@@ -68,6 +68,17 @@ describe('nearest', () => {
     expect(nearest('#fff', { collections: [] })).toEqual([])
   })
 
+  it('agrees with a full ΔE2000 scan, even for k = 1', () => {
+    // OKLab alone ranks Sumi first here; ΔE2000 puts it fifth.
+    expect(nearest('#28151e', { collections: builtinCollections, k: 1 })[0]?.color.id).toBe('xkcd/very-dark-brown')
+    for (let i = 1; i <= 150; i++) {
+      const hex = `#${(Math.imul(i, 2654435761) >>> 8).toString(16).padStart(6, '0')}`
+      const all = nearest(hex, { collections: builtinCollections, k: 2000 }).map(m => m.deltaE)
+      for (const k of [1, 5, 10])
+        expect(nearest(hex, { collections: builtinCollections, k }).map(m => m.deltaE), `${hex} k=${k}`).toEqual(all.slice(0, k))
+    }
+  })
+
   it('is fast (< 2 ms per query)', () => {
     const t = performance.now()
     for (let i = 0; i < 300; i++)
@@ -172,6 +183,21 @@ describe('exportColors', () => {
       'ruri-iro': '#005CAF',
       'sakura-2': '#000000',
       'c-500': '#111111',
+    })
+  })
+
+  it('never repeats a name, even when a suffix collides with a real one', () => {
+    const out = JSON.parse(exportColors([
+      { name: 'a', value: '#111111' },
+      { name: 'a', value: '#222222' },
+      { name: 'a-2', value: '#333333' },
+      { name: 'a', value: '#444444' },
+    ], 'json'))
+    expect(out).toEqual({
+      'a': '#111111',
+      'a-2': '#222222',
+      'a-2-2': '#333333',
+      'a-3': '#444444',
     })
   })
 

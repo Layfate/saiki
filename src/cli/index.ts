@@ -152,6 +152,14 @@ cli
 cli.help()
 cli.version(__VERSION__)
 
+// `saiki list | head`: the reader closing the pipe early isn't an error.
+for (const stream of [process.stdout, process.stderr]) {
+  stream.on('error', (e: NodeJS.ErrnoException) => {
+    if (e.code !== 'EPIPE')
+      throw e
+  })
+}
+
 async function main() {
   try {
     cli.parse(process.argv, { run: false })
