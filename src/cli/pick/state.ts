@@ -1,6 +1,6 @@
 import type { Collection, ColorFormat, NamedColor } from '../../types'
 import type { Key } from './input'
-import { find } from '../../core/search'
+import { find, suggest } from '../../core/search'
 import { COLOR_FORMATS } from '../../types'
 
 export interface PickState {
@@ -14,6 +14,8 @@ export interface PickState {
   collection: number
   collections: Collection[]
   results: NamedColor[]
+  /** True when nothing matches and `results` are "did you mean" guesses. */
+  guessed: boolean
   done: boolean
   chosen: NamedColor | null
 }
@@ -27,6 +29,7 @@ export function initState(collections: Collection[], format: ColorFormat): PickS
     collection: -1,
     collections,
     results: [],
+    guessed: false,
     done: false,
     chosen: null,
   }
@@ -45,6 +48,13 @@ export function refilter(s: PickState): void {
     collections: activeCollections(s),
     limit: Infinity,
   })
+  s.guessed = false
+  if (!s.results.length) {
+    s.results = suggest(s.query, {
+      collections: activeCollections(s),
+    })
+    s.guessed = s.results.length > 0
+  }
   s.sel = 0
   s.scroll = 0
 }

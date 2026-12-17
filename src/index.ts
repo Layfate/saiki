@@ -2,10 +2,10 @@
 // the bundled collections. Import `saiki/core` + `saiki/data/<id>` to ship only
 // the data you need.
 import type { PaletteEntry, PaletteOptions, PaletteScheme } from './core/palette'
-import type { Collection, NearestMatch, ScoredColor } from './types'
+import type { Collection, NamedColor, NearestMatch, ScoredColor } from './types'
 import { nearest as coreNearest } from './core/nearest'
 import { palette as corePalette } from './core/palette'
-import { find as coreFind } from './core/search'
+import { find as coreFind, suggest as coreSuggest } from './core/search'
 import { builtinCollections } from './data'
 
 export * from './core'
@@ -19,6 +19,11 @@ export interface SearchOptions {
 /** Fuzzy name search. */
 export function find(query: string, options: SearchOptions & { limit?: number } = {}): ScoredColor[] {
   return coreFind(query, { ...options, collections: options.collections ?? builtinCollections })
+}
+
+/** "Did you mean" guesses for a query `find()` has no match for. */
+export function suggest(query: string, options: SearchOptions & { limit?: number } = {}): NamedColor[] {
+  return coreSuggest(query, { ...options, collections: options.collections ?? builtinCollections })
 }
 
 /** Nearest named colors, ranked by ΔE2000. */

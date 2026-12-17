@@ -7,7 +7,7 @@ import { nearest } from '../../core/nearest'
 import { isColorLiteral } from '../../core/parse'
 import { scale, SCALE_STEPS } from '../../core/scale'
 import { find } from '../../core/search'
-import { maybeCopy, printJson, resolveColor } from '../context'
+import { didYouMean, maybeCopy, printJson, resolveColor } from '../context'
 import { CliError } from '../errors'
 import { primaryName } from '../render'
 
@@ -39,7 +39,7 @@ export async function runExport(ctx: Ctx, query: string, opts: { to?: string, sc
   else {
     const results = find(query, { collections: ctx.collections, limit: ctx.limit })
     if (!results.length)
-      throw new CliError(`No colors match "${query}"`)
+      throw new CliError(`No colors match "${query}"${didYouMean(ctx, query)}`)
     entries = results.map(c => ({
       name: primaryName(c),
       value: format(c.hex, ctx.format),

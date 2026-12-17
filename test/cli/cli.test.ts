@@ -328,6 +328,37 @@ describe('commands', () => {
   })
 })
 
+describe('kana and typos', () => {
+  it('accepts kana wherever a color name goes', () => {
+    expect(json(['さくら']).results[0].id).toBe('jp/sakura')
+    expect(json(['scale', 'るり']).hex).toBe('#005CAF')
+  })
+
+  it('suggests names when nothing matches, and still exits 1', () => {
+    const r = run(['sakurra'])
+    expect(r.code).toBe(1)
+    expect(r.stdout).toMatch(/no colors match "sakurra"\n\n {2}did you mean\n.*#FEDFE1.*Sakura/)
+    const out = json(['sakurra'])
+    expect(out.results).toEqual([])
+    expect(out.suggestions[0]).toMatchObject({ id: 'jp/sakura', value: '#FEDFE1' })
+    expect(json(['zzzzqqq']).suggestions).toEqual([])
+    expect(json(['sakura']).suggestions).toBeUndefined()
+  })
+
+  it('never uses a guess as a color', () => {
+    for (const args of [
+      ['contrast', 'whiet', 'black'],
+      ['scale', 'whiet'],
+      ['export', 'whiet'],
+    ]) {
+      const r = run(args)
+      expect(r.code, args.join(' ')).toBe(1)
+      expect(r.stdout).toBe('')
+      expect(r.stderr).toMatch(/Did you mean white/)
+    }
+  })
+})
+
 describe('output and input edge cases', () => {
   it('from --to honors --json', () => {
     const image = fixture('images/three.png')

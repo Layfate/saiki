@@ -2,13 +2,14 @@ import type { ColorLevel } from '../term/detect'
 import type { Collection, ColorFormat, NamedColor } from '../types'
 import process from 'node:process'
 import { parse, parseAlpha } from '../core/parse'
-import { find } from '../core/search'
+import { find, suggest } from '../core/search'
 import { builtinCollections } from '../data'
 import { detectColorLevel } from '../term/detect'
 import { COLOR_FORMATS } from '../types'
 import { copyToClipboard } from './clipboard'
 import { configDir, loadConfig, loadUserCollections, selectCollections } from './config'
 import { CliError } from './errors'
+import { primaryName } from './render'
 
 export interface GlobalFlags {
   collection?: string | string[]
@@ -118,7 +119,17 @@ export function resolveColor(ctx: Ctx, input: string): Resolved {
     warnAlpha(ctx, s, late)
     return { hex: late, input: s }
   }
-  throw new CliError(`"${s}" is not a color, and no color name matches it`)
+  throw new CliError(`"${s}" is not a color, and no color name matches it${didYouMean(ctx, s)}`)
+}
+
+/** `. Did you mean Sakura or white?`, or nothing when no name is close. */
+export function didYouMean(ctx: Ctx, query: string): string {
+  const names = [
+    ...new Set(suggest(query, { collections: ctx.collections }).map(c => primaryName(c, ctx.lang))),
+  ].slice(0, 3)
+  return names.length
+    ? `. Did you mean ${names.join(' or ')}?`
+    : ''
 }
 
 export function printJson(ctx: Ctx, command: string, data: Record<string, unknown>): void {

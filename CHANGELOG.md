@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- **Search by kana.** `saiki さくら`, `サクラ` and half-width `ｻｸﾗ` find 桜, everywhere a name is accepted, including the picker. Matches start on a syllable, so `うす` finds 薄紅 (usubeni) but not 煤竹 (susutake). Custom colors with a kana name can also be found by romaji.
+- **"Did you mean" for typos.** When nothing matches, `saiki sakurra` suggests Sakura. It still exits 1, and `--json` keeps `results` empty and lists the guesses under `suggestions`. Commands that need a color (`contrast whiet black`) stop with an error that names the closest matches; they never use a guess.
+- Romaji spelled the usual way now matches exactly: `gunjo` finds 群青 (Gunjyo) and `choshun` finds 長春 (Cyohsyun).
+- Library: `suggest()`.
+
 ## 0.3.1 (2026-12-17)
 
 - **Nearest-color matches are now accurate.** The search compared too few candidates by ΔE2000, so asking for a single match returned the wrong color about 7.5% of the time (`#28151e` gave Sumi, ΔE 12.37, instead of very dark brown, ΔE 6.71). This also affected `--snap`, the names shown by `from` and `palette`, and default export names, so some of those results change.
